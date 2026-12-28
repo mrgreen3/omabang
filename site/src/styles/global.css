@@ -20,7 +20,7 @@ html {
 body {
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
-  max-width: 44rem;
+  max-width: 68rem;
   background: var(--bg);
   color: var(--fg);
   font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace;
