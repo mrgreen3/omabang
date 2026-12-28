@@ -15,7 +15,7 @@ rm -f /etc/skel/.config/autostart/{limine-snapper-notify,org.fcitx.Fcitx5,print-
 sed -i '/require("default.hypr.omarchy")/i omarchy_preinstalled_bindings = false' /etc/skel/.config/hypr/hyprland.lua
 
 # No idle lock on a live system
-sed -i 's/"lock": 300/"lock": 0/' /etc/skel/.config/omarchy/shell.json
+sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
 
 # No dock: the apps grid stays on Super+Alt+Space and in the Omarchy menu
 shell=/etc/skel/.config/omarchy/shell.json

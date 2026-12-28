@@ -1,0 +1,58 @@
+#!/bin/bash
+# Run by build: confirm every edit made by airootfs/usr/local/lib/omabang/trim is
+# in the image. A failing pacman hook does not stop the build, and a sed that no
+# longer matches upstream changes nothing, so check the result here.
+# Usage: verify-trim <airootfs directory>
+root=${1:?usage: verify-trim <airootfs directory>}
+src=$(dirname "$(readlink -f "$0")")/airootfs/usr/local/lib/omabang
+omarchy=$root/usr/share/omarchy
+skel=$root/etc/skel/.config
+failed=0
+
+fail() {
+  echo "verify-trim: $*" >&2
+  failed=1
+}
+
+# has|lacks <file> <pattern> <description>. A missing file fails both.
+has() { grep -qE -- "$2" "$1" 2>/dev/null || fail "$3"; }
+lacks() {
+  [[ -f $1 ]] || { fail "$3 (missing $1)"; return; }
+  ! grep -qE -- "$2" "$1" || fail "$3"
+}
+
+has "$skel/hypr/hyprland.lua" '^omarchy_preinstalled_bindings = false' "app keybindings not disabled"
+has "$skel/omarchy/shell.json" '"lock":[[:space:]]*0([^0-9]|$)' "idle lock not disabled"
+jq -e '.dock.visibility == "off"' "$skel/omarchy/shell.json" >/dev/null 2>&1 || fail "dock not disabled"
+
+for app in omarchy-terminal omarchy-browser; do
+  found=0
+  for file in "$skel/../.local/share/applications/$app.desktop" "$omarchy/applications/$app.desktop"; do
+    [[ -f $file ]] || continue
+    found=1
+    has "$file" '^NoDisplay=true' "$app not hidden in $file"
+  done
+  ((found)) || fail "$app.desktop not found"
+done
+
+has "$root/usr/bin/omarchy-launch-shell" '^if false; then' "startup cover still launched"
+lacks "$omarchy/default/hypr/looknfeel.lua" 'startup_hold_layer *=' "startup cover still holds the screen"
+
+themes=$(find "$omarchy/themes" -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | paste -sd' ')
+[[ $themes == "catppuccin everforest nord" ]] || fail "unexpected themes: $themes"
+for region in "$omarchy"/default/regions/*/theme; do
+  has "$region" '^everforest$' "default theme not set in $region"
+done
+
+lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"(install|remove)\.cli\.(hey|basecamp)"' "HEY or Basecamp menu entries present"
+for file in "$root/usr/share/applications/mimeapps.list" "$omarchy/default/applications/mimeapps.list"; do
+  lacks "$file" '^x-scheme-handler/mailto=HEY' "HEY email handler present"
+done
+
+cmp -s "$src/branding/screensaver.txt" "$skel/omarchy/branding/screensaver.txt" &&
+  cmp -s "$src/branding/screensaver.txt" "$omarchy/logo.txt" || fail "screensaver art not installed"
+cmp -s "$src/branding/about.txt" "$skel/omarchy/branding/about.txt" &&
+  cmp -s "$src/branding/about.txt" "$omarchy/icon.txt" || fail "About art not installed"
+
+((failed)) || echo "verify-trim: all edits present"
+exit "$failed"

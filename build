@@ -1670,6 +1670,12 @@ _make_work_dir() {
 }
 
 # build the base for an ISO and/or a netboot target
+# Stop the build if an omabang edit to the installed system did not apply
+_verify_trim() {
+    [[ -x "${profile}/verify-trim" ]] || return 0
+    "${profile}/verify-trim" "${pacstrap_dir}" || _msg_error "Image edits are missing, see above" 1
+}
+
 _build_iso_base() {
     local run_once_mode="base"
     local buildmode_packages="${packages}"
@@ -1689,6 +1695,7 @@ _build_iso_base() {
     [[ -z "${gpg_key}" ]] || _run_once _export_gpg_publickey
     _run_once _make_custom_airootfs
     _run_once _make_packages
+    _run_once _verify_trim
     _run_once _make_version
     _run_once _make_customize_airootfs
     _run_once _make_pkglist
