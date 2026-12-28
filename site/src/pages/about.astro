@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="about">
+  <h1>about</h1>
+  <p>
+    omabang is a live-only ISO: Omarchy's Hyprland desktop on an Arch base, with
+    the package list cut right back. It exists to try Omarchy without installing
+    anything and without dragging in a full desktop. It is alpha software.
+  </p>
+
+  <h2>what is here</h2>
+  <ul>
+    <li>Hyprland and the Omarchy shell and desktop keybindings</li>
+    <li>Foot, Chromium, Files (Folio), Text Editor (Plain)</li>
+    <li>Write, Calculator, Document Viewer, Media Viewer, cliamp, Screenshot, Disks, fastfetch</li>
+    <li>three themes: Everforest (default), Catppuccin and Nord</li>
+    <li>pipewire, NetworkManager, bluez, udisks2</li>
+    <li>Limine boot, set up for BIOS and UEFI</li>
+  </ul>
+
+  <h2>what is not</h2>
+  <ul>
+    <li>no installer — this is a live session, not a distro to put on disk</li>
+    <li>no office suite or chat apps</li>
+    <li>no dev tooling beyond the shells' own defaults</li>
+    <li>no dock: apps are on Super+Alt+Space and in the Omarchy menu</li>
+  </ul>
+
+  <h2>known issues</h2>
+  <ul>
+    <li>screen recording and OCR shortcuts do nothing (tools not shipped)</li>
+    <li>Omarchy's menu still lists some apps that are not here</li>
+    <li>the screen stays black for a while before the desktop appears</li>
+    <li>the clock may show the wrong time</li>
+    <li>turn Secure Boot off; the image is not signed for it</li>
+  </ul>
+
+  <h2>build</h2>
+  <p>On an Arch-based system, from a clone of the repo:</p>
+  <pre><code>sudo pacman -S --needed arch-install-scripts \
+  squashfs-tools dosfstools mtools libisoburn
+sudo ./setup-keyring   # once
+sudo ./build -v .</code></pre>
+  <p>
+    The ISO lands in <code>out/</code>. The live user is <code>live</code>,
+    password <code>live</code>.
+  </p>
+
+  <h2>credits</h2>
+  <p>
+    The themes and their wallpapers are from{' '}
+    <a href="https://bjarneo.github.io/pristine/">Pristine</a> by Bjarne Øverli
+    (<a href="https://github.com/bjarneo">bjarneo</a>).
+  </p>
+  <p>
+    Build script and profile come from <a href="https://github.com/mrgreen3/archbang">ArchBang</a>{' '}
+    and archiso, GPL-3.0-or-later. Omarchy is MIT licensed, by David Heinemeier
+    Hansson and contributors.
+  </p>
+</Base>

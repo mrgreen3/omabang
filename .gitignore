@@ -4,6 +4,8 @@ out/
 keyring/
 cache/
 
-# website, not published yet
-site/
-.github/workflows/pages.yml
+# site (Astro)
+site/node_modules/
+site/dist/
+site/.astro/
+.DS_Store

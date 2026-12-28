@@ -4,7 +4,7 @@ A lean, live-only Omarchy ISO, built from ArchBang's ISO profile.
 
 Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
-No office, chat or media apps, no dev tooling, no installer.
+No office suite or chat apps, no dev tooling, no installer.
 
 ## Build
 
@@ -26,3 +26,18 @@ The three themes (Everforest, the default, Catppuccin and Nord) and their
 wallpapers are from
 [Pristine](https://bjarneo.github.io/pristine/) by Bjarne Øverli
 ([bjarneo](https://github.com/bjarneo)).
+
+## Site
+
+The project page lives in `site/` as an Astro blog, published to GitHub Pages at
+https://mrgreen3.github.io/omabang/ by `.github/workflows/pages.yml` on every push
+to `main` that touches `site/`. The repo's Pages source must be set to
+"GitHub Actions".
+
+    cd site
+    npm install
+    npm run dev      # http://localhost:4321/omabang/
+    npm run build    # -> site/dist
+
+Posts are markdown in `site/src/content/blog/`. The ISO is too large for git:
+publish it on SourceForge, never in the repo.

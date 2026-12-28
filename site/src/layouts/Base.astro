@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'omabang',
+  description = 'A lean, live-only Omarchy ISO, built from ArchBang\'s archiso profile.',
+} = Astro.props;
+
+const pageTitle = title === 'omabang' ? title : `${title} — omabang`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="omabang" href={url('/rss.xml')} />
+  </head>
+  <body>
+    <header class="site">
+      <a class="brand" href={url('/')}>omabang</a>
+      <nav>
+        <a href={url('/about/')}>about</a>
+        <a href="https://github.com/mrgreen3/omabang">source</a>
+        <span>download: coming soon</span>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <span>omabang, a lean Omarchy live ISO</span>
+      <span>GPL-3.0-or-later</span>
+    </footer>
+  </body>
+</html>

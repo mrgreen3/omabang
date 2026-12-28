@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base>
+  <h1>
+    <img class="logo" src={url('/logo.png')} width="765" height="153" alt="omabang" />
+  </h1>
+  <p class="dim">
+    A lean, live-only Omarchy ISO, built from ArchBang's archiso profile.
+    Hyprland and the Omarchy shell, a terminal, a browser and a few small apps.
+    No office suite or chat apps, no dev tooling, no installer.
+  </p>
+  <p>
+    <strong>Alpha.</strong> So far it has only been booted in a UEFI virtual
+    machine, and most apps are untested. The ISO download is coming soon on
+    SourceForge; until then you can <a href={url('/about/')}>build it yourself</a>.
+  </p>
+
+  <img src={url('/shots/desktop.webp')} width="1280" height="800"
+    alt="omabang desktop with a top bar and a misty lake wallpaper, Everforest theme" />
+  <img src={url('/shots/apps.webp')} width="1280" height="800"
+    alt="The apps grid, Everforest theme" />
+  <p class="dim">
+    Shown with the default Everforest theme; wallpaper from{' '}
+    <a href="https://bjarneo.github.io/pristine/">Pristine</a> by Bjarne Øverli.
+  </p>
+
+  <hr />
+
+  <h2>Notes</h2>
+  {posts.length === 0 && <p class="dim">Nothing written yet.</p>}
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <time datetime={post.data.date.toISOString()}>
+            {fmt.format(post.data.date)}
+          </time>
+          <span>
+            <a href={url(`/posts/${post.id}/`)}>{post.data.title}</a>
+            {post.data.summary && (
+              <span class="post-summary">{post.data.summary}</span>
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
