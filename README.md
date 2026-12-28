@@ -30,7 +30,7 @@ wallpapers are from
 ## Site
 
 The project page lives in `site/` as an Astro blog, published to GitHub Pages at
-https://mrgreen3.github.io/omabang/ by `.github/workflows/pages.yml` on every push
+https://mrgreen.blog/omabang/ by `.github/workflows/pages.yml` on every push
 to `main` that touches `site/`. The repo's Pages source must be set to
 "GitHub Actions".
 
