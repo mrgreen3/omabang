@@ -34,7 +34,7 @@ done
 sed -i 's/^if \[\[ ! -f \$session_marker .*; then$/if false; then/' /usr/bin/omarchy-launch-shell
 sed -i '/misc = { startup_hold_layer = /d' /usr/share/omarchy/default/hypr/looknfeel.lua
 
-# Three Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
+# Four Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
 rm -rf /usr/share/omarchy/themes/*
 cp -r --no-preserve=mode,ownership /usr/local/lib/omabang/themes/. /usr/share/omarchy/themes/
 for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$region"; done

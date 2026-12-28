@@ -24,7 +24,7 @@ Build script and profile from ArchBang / archiso (GPL-3.0-or-later, see LICENSE)
 Omarchy is MIT licensed, by David Heinemeier Hansson and contributors:
 https://github.com/omacom/omarchy
 
-The three themes (Everforest, the default, Catppuccin and Nord) and their
+The four themes (Everforest, the default, Catppuccin, Gruvbox and Nord) and their
 wallpapers are from
 [Pristine](https://bjarneo.github.io/pristine/) by Bjarne Øverli
 ([bjarneo](https://github.com/bjarneo)).

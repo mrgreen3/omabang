@@ -39,7 +39,7 @@ has "$root/usr/bin/omarchy-launch-shell" '^if false; then' "startup cover still 
 lacks "$omarchy/default/hypr/looknfeel.lua" 'startup_hold_layer *=' "startup cover still holds the screen"
 
 themes=$(find "$omarchy/themes" -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | paste -sd' ')
-[[ $themes == "catppuccin everforest nord" ]] || fail "unexpected themes: $themes"
+[[ $themes == "catppuccin everforest gruvbox nord" ]] || fail "unexpected themes: $themes"
 for region in "$omarchy"/default/regions/*/theme; do
   has "$region" '^everforest$' "default theme not set in $region"
 done

@@ -20,10 +20,10 @@ keybindings — and cuts the package list back to:
 - pipewire, NetworkManager, bluez, udisks2
 - limine, set up for BIOS and UEFI
 
-Omarchy's own themes are swapped for three from
+Omarchy's own themes are swapped for four from
 [Pristine](https://bjarneo.github.io/pristine/) by
-[bjarneo](https://github.com/bjarneo): Everforest (the default), Catppuccin and
-Nord. The result is a live environment that looks and behaves much like Omarchy,
+[bjarneo](https://github.com/bjarneo): Everforest (the default), Catppuccin,
+Gruvbox and Nord. The result is a live environment that looks and behaves much like Omarchy,
 without pretending to be a distro you install. It is still alpha.
 
 ## The cuts are not free
