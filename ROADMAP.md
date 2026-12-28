@@ -4,6 +4,11 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 
 ## 1. Before the first download
 
+- [ ] Verify `omarchy update` on a fresh build (live space raised to 12 GiB for
+      its free space check). Updates are lost at reboot, and a new kernel cannot
+      be used in a live session
+- [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
+      and ask for problems to be reported to omabang's GitHub issues
 - [ ] Fix the clock (the image is set to `America/Montreal`)
 - [ ] Decide what to do with the "Set up your agent" prompt (see Agent)
 - [ ] Shorten or cover the black screen before the desktop
