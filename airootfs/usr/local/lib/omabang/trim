@@ -38,3 +38,14 @@ sed -i '/misc = { startup_hold_layer = /d' /usr/share/omarchy/default/hypr/lookn
 rm -rf /usr/share/omarchy/themes/*
 cp -r --no-preserve=mode,ownership /usr/local/lib/omabang/themes/. /usr/share/omarchy/themes/
 for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$region"; done
+
+# No 37signals entries: drop the HEY and Basecamp menu items and the HEY email handler
+sed -i -E '/^[[:space:]]*"(install|remove)\.cli\.(hey|basecamp)"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
+sed -i '/^x-scheme-handler\/mailto=HEY\.desktop$/d' /usr/share/applications/mimeapps.list /usr/share/omarchy/default/applications/mimeapps.list
+
+# Omabang art for the screensaver and About, also used when either is reset
+art=/usr/local/lib/omabang/branding
+cp "$art/screensaver.txt" /etc/skel/.config/omarchy/branding/screensaver.txt
+cp "$art/about.txt" /etc/skel/.config/omarchy/branding/about.txt
+cp "$art/screensaver.txt" /usr/share/omarchy/logo.txt
+cp "$art/about.txt" /usr/share/omarchy/icon.txt
