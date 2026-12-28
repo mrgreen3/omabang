@@ -1,0 +1,10 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Type = Package
+Target = omarchy
+
+[Action]
+Description = Setting up Omarchy's pacman.conf for the live system...
+When = PostTransaction
+Exec = /bin/sh -c 'cp /usr/share/omarchy/default/pacman/pacman-stable.conf /etc/pacman.conf && cp /usr/share/omarchy/default/pacman/mirrorlist-stable /etc/pacman.d/mirrorlist'

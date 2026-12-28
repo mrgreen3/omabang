@@ -1,0 +1,9 @@
+# build output
+work/
+out/
+keyring/
+cache/
+
+# website, not published yet
+site/
+.github/workflows/pages.yml

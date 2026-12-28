@@ -1,0 +1,40 @@
+#!/bin/bash
+# Build-time only: run by omabang-00-trim.hook, before the live user is created.
+set -e
+
+# Web app and unshipped-app launchers
+for dir in /etc/skel/.local/share/applications /usr/share/omarchy/applications; do
+  find "$dir" -maxdepth 1 -name '*.desktop' \
+    ! -name foot.desktop ! -name 'omarchy-browser.desktop' \
+    ! -name 'omarchy-launch-editor.desktop' ! -name 'omarchy-terminal.desktop' -delete
+done
+rm -rf /etc/skel/.local/share/nautilus-python
+rm -f /etc/skel/.config/autostart/{limine-snapper-notify,org.fcitx.Fcitx5,print-applet}.desktop
+
+# No keybindings for apps that are not shipped
+sed -i '/require("default.hypr.omarchy")/i omarchy_preinstalled_bindings = false' /etc/skel/.config/hypr/hyprland.lua
+
+# No idle lock on a live system
+sed -i 's/"lock": 300/"lock": 0/' /etc/skel/.config/omarchy/shell.json
+
+# No dock: the apps grid stays on Super+Alt+Space and in the Omarchy menu
+shell=/etc/skel/.config/omarchy/shell.json
+jq '.dock.visibility = "off"' "$shell" >"$shell.tmp"
+mv "$shell.tmp" "$shell"
+
+# One terminal and one browser in the apps grid: hide the wrappers beside Foot and
+# Chromium. Kept, not deleted: web links are routed through omarchy-browser.desktop.
+for dir in /etc/skel/.local/share/applications /usr/share/omarchy/applications; do
+  for app in omarchy-terminal omarchy-browser; do
+    [[ -f $dir/$app.desktop ]] && sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$dir/$app.desktop"
+  done
+done
+
+# No startup cover: don't launch it, and don't hold the previous screen for it
+sed -i 's/^if \[\[ ! -f \$session_marker .*; then$/if false; then/' /usr/bin/omarchy-launch-shell
+sed -i '/misc = { startup_hold_layer = /d' /usr/share/omarchy/default/hypr/looknfeel.lua
+
+# Three Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
+rm -rf /usr/share/omarchy/themes/*
+cp -r --no-preserve=mode,ownership /usr/local/lib/omabang/themes/. /usr/share/omarchy/themes/
+for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$region"; done

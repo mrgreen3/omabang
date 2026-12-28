@@ -1,0 +1,9 @@
+#!/bin/bash
+# Create the project-local pacman keyring the build verifies packages against,
+# so Omarchy's key never goes into the host keyring. Run once: sudo ./setup-keyring
+set -e
+here=$(dirname "$(readlink -f "$0")")
+
+pacman-key --gpgdir "$here/keyring" --init
+pacman-key --gpgdir "$here/keyring" --populate archlinux
+pacman-key --gpgdir "$here/keyring" --populate-from "$here/keys" --populate omarchy
