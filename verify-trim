@@ -46,6 +46,8 @@ for region in "$omarchy"/default/regions/*/theme; do
 done
 
 lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"(install|remove)\.cli\.(hey|basecamp)"' "HEY or Basecamp menu entries present"
+lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"[[:space:]]*:' "Share or Herdr menu entries present"
+lacks "$omarchy/default/hypr/bindings/utilities.lua" '"(Share|Herdr keybindings)"' "Share or Herdr shortcuts present"
 for file in "$root/usr/share/applications/mimeapps.list" "$omarchy/default/applications/mimeapps.list"; do
   lacks "$file" '^x-scheme-handler/mailto=HEY' "HEY email handler present"
 done

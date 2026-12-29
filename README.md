@@ -26,7 +26,6 @@ virtual machine.
 The live user is `live`, password `live`.
 
 Status: early. Boots to the desktop in a UEFI VM; most apps are untested.
-Omarchy's menu still lists some apps that are not here.
 
 ## Credits
 

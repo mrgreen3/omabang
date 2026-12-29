@@ -43,6 +43,12 @@ for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$
 sed -i -E '/^[[:space:]]*"(install|remove)\.cli\.(hey|basecamp)"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
 sed -i '/^x-scheme-handler\/mailto=HEY\.desktop$/d' /usr/share/applications/mimeapps.list /usr/share/omarchy/default/applications/mimeapps.list
 
+# No menu entries for apps that are not shipped: Share needs LocalSend
+sed -i -E '/^[[:space:]]*"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
+
+# Nor their shortcuts
+sed -i -E '/"(Share|Herdr keybindings)"/d' /usr/share/omarchy/default/hypr/bindings/utilities.lua
+
 # Omabang art for the screensaver and About, also used when either is reset
 art=/usr/local/lib/omabang/branding
 cp "$art/screensaver.txt" /etc/skel/.config/omarchy/branding/screensaver.txt

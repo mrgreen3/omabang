@@ -14,7 +14,7 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 6. [x] Cover the black screen before the desktop: splash cover and zstd
    compression
 7. [x] Screen recording and OCR shortcuts: the tools are now shipped
-8. [ ] Remove menu entries for apps that are not shipped
+8. [x] Remove menu entries for apps that are not shipped (Share and Herdr)
 9. [ ] Launch and test every app
 10. [ ] Test BIOS boot and BIOS install
 11. [ ] Installer: check its own window and spinner in a VM (written, not run),
