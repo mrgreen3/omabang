@@ -11,10 +11,39 @@ MAPPER=omarchy_root
 LOG=/var/log/omabang-install.log
 MIN_BYTES=$((20 * 1024 * 1024 * 1024))
 
-die() { gum style --foreground 1 "$*" >&2; exit 1; }
-step() { gum style --foreground 6 "==> $*"; echo "==> $*" >>"$LOG"; }
+spin_pid="" spin_text=""
+# End the running step's spinner, leaving its line marked with $1
+spin_stop() {
+  [[ -n $spin_pid ]] || return 0
+  kill "$spin_pid" 2>/dev/null || true
+  wait "$spin_pid" 2>/dev/null || true
+  spin_pid=""
+  printf '\r\033[K%s %s\n' "${1:-!!}" "$spin_text"
+}
+die() { spin_stop; gum style --foreground 1 "$*" >&2; exit 1; }
+# Each step spins until the next one starts
+step() {
+  spin_stop ok
+  spin_text=$*
+  echo "==> $*" >>"$LOG"
+  (
+    trap - ERR EXIT
+    frames='|/-\'
+    for ((i = 0; ; i++)); do
+      printf '\r%s %s' "${frames:i%4:1}" "$spin_text"
+      sleep 0.15
+    done
+  ) &
+  spin_pid=$!
+}
 in_target() { arch-chroot "$T" "$@"; }
 notice() { gum style --foreground 3 "$1"; sleep "${2:-1}"; }
+
+# On the desktop, open a floating window of its own (TUI.float is Omarchy's rule)
+if [[ -n ${WAYLAND_DISPLAY:-} && -z ${OMABANG_WINDOW:-} ]] && (( EUID != 0 )); then
+  exec setsid -f foot --app-id=TUI.float --title="Install omabang" --hold \
+    env OMABANG_WINDOW=1 "$0" "$@"
+fi
 
 # The Hyprland variables are needed to switch the keyboard layout as the user
 if (( EUID != 0 )); then
@@ -115,13 +144,14 @@ if [[ -n $(lsblk -nro MOUNTPOINTS "$disk" | tr -d '[:space:]') ]] ||
 fi
 
 cleanup() {
+  spin_stop
   umount -R "$T" 2>/dev/null || true
   [[ -e /dev/mapper/$MAPPER ]] && cryptsetup close "$MAPPER" 2>/dev/null || true
   rm -rf "$keymap_dir"
 }
 [[ ! -e /dev/mapper/$MAPPER ]] && ! mountpoint -q "$T" || die "A previous install is still open. Reboot and try again."
 trap cleanup EXIT
-trap 'gum style --foreground 1 "Install failed. See $LOG" >&2' ERR
+trap 'spin_stop; gum style --foreground 1 "Install failed. See $LOG" >&2' ERR
 : >"$LOG"
 
 step "Partitioning $disk"
@@ -282,6 +312,7 @@ in_target gpgconf --homedir /etc/pacman.d/gnupg --kill all 2>/dev/null || true
 cp "$LOG" "$T/var/log/"
 
 sync
+spin_stop ok
 cleanup
 trap - EXIT ERR
 gum confirm "Installed. Remove the USB stick and reboot now?" && systemctl reboot

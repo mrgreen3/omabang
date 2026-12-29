@@ -10,14 +10,14 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
       than for Omarchy's update check (see note below)
 - [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
       and ask for problems to be reported to omabang's GitHub issues
-- [ ] Fix the clock (the image is set to `America/Montreal`)
+- [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
 - [ ] Decide what to do with the "Set up your agent" prompt (see Agent)
 - [ ] Shorten or cover the black screen before the desktop
 - [ ] Remove or fix the screen recording and OCR shortcuts
 - [ ] Remove menu entries for apps that are not shipped
 - [ ] Launch and test every app
 - [ ] Test BIOS boot and BIOS install
-- [ ] Installer: own window, and a spinner while the system installs
+- [ ] Installer: check its own window and spinner in a VM (written, not run)
 - [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
       boot loader step)
 - [ ] On an installed system: live settings gone, `omarchy update` and reboot,
