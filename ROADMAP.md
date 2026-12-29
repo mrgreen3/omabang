@@ -7,7 +7,7 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 1. [ ] Verify `omarchy update` on a fresh build, after raising the live space. Updates are lost at reboot, and
    a new kernel cannot be used in a live session
 2. [x] Live `cow_spacesize` is 6G; the site says how to raise it for an update
-3. [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
+3. [x] Say on the site that omabang is unofficial and not supported by Omarchy,
    and ask for problems to be reported to omabang's GitHub issues
 4. [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
 5. [ ] Decide what to do with the "Set up your agent" prompt

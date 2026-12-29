@@ -8,6 +8,9 @@ Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
 No office suite or chat apps, no dev tooling.
 
+omabang is unofficial and not supported by Omarchy. Please report problems to
+[omabang's issues](https://github.com/mrgreen3/omabang/issues), not to Omarchy.
+
 ## Install
 
 Run `omabang-install` from the live session. It **erases a whole disk** and sets
