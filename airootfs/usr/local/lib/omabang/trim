@@ -34,6 +34,14 @@ done
 # Omarchy's startup cover shows the omabang boot splash instead of its logo
 sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omabang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
 
+# owe (video wallpapers) is not shipped. Enabling its service failed first-run, which
+# then ran again at every login and stacked up another set of welcome notices
+units=/usr/share/omarchy/install/user/first-run/enable-user-units.sh
+sed -i -e '/^[[:space:]]*owed\.service$/d' \
+  -e '/units+=(owed\.service)$/d' \
+  -e '/^failed=0$/i [[ ! -x /usr/bin/owe ]] || units+=(owed.service)' \
+  -e 's|^omarchy-hook-install theme-set /usr/share/owe/10-owe-sync$|[[ ! -x /usr/bin/owe ]] \|\| &|' "$units"
+
 # Four Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
 rm -rf /usr/share/omarchy/themes/*
 cp -r --no-preserve=mode,ownership /usr/local/lib/omabang/themes/. /usr/share/omarchy/themes/

@@ -17,42 +17,49 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 8. [x] Remove menu entries for apps that are not shipped (Share and Herdr)
 9. [x] Launch and test every app (not a blocker: done as we test, and from
    user reports)
-10. [ ] Test BIOS boot and BIOS install
+10. [x] Test BIOS boot and BIOS install (VM: CD and USB boot, install, snapshot menu entry)
 11. [x] Installer: check its own window and spinner in a VM (written, not run),
     and the startup cover
 12. [x] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
     boot loader step)
 13. [x] On an installed system: live settings gone, `omarchy update` and reboot,
     snapshots in the boot menu, trims reapplied
-14. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
+14. [x] Welcome notices no longer repeat at every login: first-run no longer
+    enables the service of `owe`, which is not shipped (checked by hand in a VM)
+15. [x] Installer: `gum spin` for progress, `America/New_York` preselected when
+    the timezone lookup fails
+16. [ ] Rebuild the ISO and check in a VM: one set of welcome notices, the new
+    spinner, and the timezone with no network
+17. [ ] Boot into a snapshot, and upgrade Limine on a BIOS install
+18. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
     and an install
-15. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
+19. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
     is the latest as of 29 December 2026)
-16. [ ] Publish the ISO on SourceForge with a SHA256
-17. [ ] Add USB writing instructions and the download link to the site
+20. [ ] Publish the ISO on SourceForge with a SHA256
+21. [ ] Add USB writing instructions and the download link to the site
 
 ## 2. Installer
 
 `omabang-install` ships in the first download. It erases a whole disk and sets
-up LUKS and btrfs. A UEFI install in a VM booted to the desktop; what is left to
-do is in section 1.
+up LUKS and btrfs. UEFI and BIOS installs in a VM booted to the desktop; what is
+left to do is in section 1.
 
-18. [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
-19. [x] Disk encryption: always on, one password for user, root and disk
-20. [x] README and site wording
+22. [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
+23. [x] Disk encryption: always on, one password for user, root and disk
+24. [x] README and site wording
 
 ## Ideas
 
 Not planned yet.
 
-21. Keyboard, language and timezone choice at first boot
-22. Replace one of the two similar mountain wallpapers
-23. Theme previews taken from omabang itself
-24. USB persistence, so settings and Wi-Fi survive a reboot
-25. Secure Boot signing
-26. NVIDIA support
-27. Automated VM boot test after each build
-28. Release notes and a regular rebuild against newer Omarchy snapshots
+25. Keyboard, language and timezone choice at first boot
+26. Replace one of the two similar mountain wallpapers
+27. Theme previews taken from omabang itself
+28. USB persistence, so settings and Wi-Fi survive a reboot
+29. Secure Boot signing
+30. NVIDIA support
+31. Automated VM boot test after each build
+32. Release notes and a regular rebuild against newer Omarchy snapshots
 
 ## Not planned
 

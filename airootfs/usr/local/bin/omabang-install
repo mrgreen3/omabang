@@ -11,29 +11,25 @@ MAPPER=omarchy_root
 LOG=/var/log/omabang-install.log
 MIN_BYTES=$((20 * 1024 * 1024 * 1024))
 
-spin_pid="" spin_text=""
+spin_pid="" spin_text="" spin_flag=""
 # End the running step's spinner, leaving its line marked with $1
 spin_stop() {
   [[ -n $spin_pid ]] || return 0
-  kill "$spin_pid" 2>/dev/null || true
+  rm -f "$spin_flag"
   wait "$spin_pid" 2>/dev/null || true
   spin_pid=""
   printf '\r\033[K%s %s\n' "${1:-!!}" "$spin_text"
 }
 die() { spin_stop; gum style --foreground 1 "$*" >&2; exit 1; }
-# Each step spins until the next one starts
+# Each step spins until the next one starts. gum waits on a flag file, so it
+# exits by itself and leaves the terminal as it found it
 step() {
   spin_stop ok
   spin_text=$*
   echo "==> $*" >>"$LOG"
-  (
-    trap - ERR EXIT
-    frames='|/-\'
-    for ((i = 0; ; i++)); do
-      printf '\r%s %s' "${frames:i%4:1}" "$spin_text"
-      sleep 0.15
-    done
-  ) &
+  spin_flag=$(mktemp)
+  gum spin --title "$spin_text" -- sh -c 'while [ -e "$1" ] && kill -0 "$2" 2>/dev/null; do sleep 0.1; done' \
+    sh "$spin_flag" $$ &
   spin_pid=$!
 }
 in_target() { arch-chroot "$T" "$@"; }
@@ -124,6 +120,8 @@ choose_disk() {
 gum style --bold "omabang installer"
 omarchy_prompt_keyboard
 set_live_layout
+# Preselected when the network lookup of the timezone fails
+OMARCHY_FORM_TIMEZONE_FALLBACK=America/New_York
 omarchy_prompt_timezone
 omarchy_prompt_username
 gum style "This password is for your user, root and disk encryption."
