@@ -12,10 +12,11 @@ rm -rf /etc/skel/.local/share/nautilus-python
 rm -f /etc/skel/.config/autostart/{limine-snapper-notify,org.fcitx.Fcitx5,print-applet}.desktop
 
 # No keybindings for apps that are not shipped
-sed -i '/require("default.hypr.omarchy")/i omarchy_preinstalled_bindings = false' /etc/skel/.config/hypr/hyprland.lua
+grep -q '^omarchy_preinstalled_bindings' /etc/skel/.config/hypr/hyprland.lua ||
+  sed -i '/require("default.hypr.omarchy")/i omarchy_preinstalled_bindings = false' /etc/skel/.config/hypr/hyprland.lua
 
-# No idle lock on a live system
-sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
+# No idle lock on a live system (the installer marks an installed one)
+[[ -e /etc/omabang-installed ]] || sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
 
 # No dock: the apps grid stays on Super+Alt+Space and in the Omarchy menu
 shell=/etc/skel/.config/omarchy/shell.json
@@ -26,7 +27,7 @@ mv "$shell.tmp" "$shell"
 # Chromium. Kept, not deleted: web links are routed through omarchy-browser.desktop.
 for dir in /etc/skel/.local/share/applications /usr/share/omarchy/applications; do
   for app in omarchy-terminal omarchy-browser; do
-    [[ -f $dir/$app.desktop ]] && sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$dir/$app.desktop"
+    [[ -f $dir/$app.desktop ]] && ! grep -q '^NoDisplay=true' "$dir/$app.desktop" && sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$dir/$app.desktop"
   done
 done
 

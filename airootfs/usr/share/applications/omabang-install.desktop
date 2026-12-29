@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install omabang
+Comment=Erase a disk and install omabang on it, encrypted
+Exec=foot --hold -e omabang-install
+Icon=system-software-install
+Categories=System;

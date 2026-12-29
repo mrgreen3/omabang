@@ -96,6 +96,11 @@ intel-ucode
 amd-ucode
 memtest86+
 
+## === INSTALLER ===
+btrfs-progs
+efibootmgr
+arch-install-scripts
+
 ## === CORE SYSTEM (Arch base) ===
 bash
 coreutils

@@ -1670,6 +1670,19 @@ _make_work_dir() {
 }
 
 # build the base for an ISO and/or a netboot target
+_make_installer_pool() {
+    # omabang: Omarchy's boot stack, carried for the installer but not installed
+    # on the live system, where its mkinitcpio hook would replace archiso's
+    local pool="${pacstrap_dir}/usr/local/lib/omabang/pool"
+    local conf="${work_dir}/pool.pacman.conf"
+    _msg_info "Fetching the installer's boot packages..."
+    sed '/^CacheDir/d' "${work_dir}/${buildmode}.pacman.conf" >"${conf}"
+    mkdir -p "${pool}"
+    pacman --config "${conf}" --root "${pacstrap_dir}" --cachedir "${pool}" \
+        --noconfirm -Sw omarchy-boot zram-generator || _msg_error "Could not fetch the installer's boot packages" 1
+    _msg_info "Done!"
+}
+
 # Stop the build if an omabang edit to the installed system did not apply
 _verify_trim() {
     [[ -x "${profile}/verify-trim" ]] || return 0
@@ -1695,6 +1708,7 @@ _build_iso_base() {
     [[ -z "${gpg_key}" ]] || _run_once _export_gpg_publickey
     _run_once _make_custom_airootfs
     _run_once _make_packages
+    _run_once _make_installer_pool
     _run_once _verify_trim
     _run_once _make_version
     _run_once _make_customize_airootfs

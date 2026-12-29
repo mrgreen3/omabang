@@ -1,0 +1,287 @@
+#!/bin/bash
+# omabang installer: Omarchy's questions, then a copy of the live image onto
+# LUKS + btrfs with Omarchy's boot stack. Erases a whole disk.
+set -Eeuo pipefail
+
+export OMARCHY_PATH=/usr/share/omarchy
+T=/mnt/omabang
+SOURCE=/run/archiso/airootfs
+POOL=/usr/local/lib/omabang/pool
+MAPPER=omarchy_root
+LOG=/var/log/omabang-install.log
+MIN_BYTES=$((20 * 1024 * 1024 * 1024))
+
+die() { gum style --foreground 1 "$*" >&2; exit 1; }
+step() { gum style --foreground 6 "==> $*"; echo "==> $*" >>"$LOG"; }
+in_target() { arch-chroot "$T" "$@"; }
+notice() { gum style --foreground 3 "$1"; sleep "${2:-1}"; }
+
+# The Hyprland variables are needed to switch the keyboard layout as the user
+if (( EUID != 0 )); then
+  exec sudo --preserve-env=HYPRLAND_INSTANCE_SIGNATURE,WAYLAND_DISPLAY,XDG_RUNTIME_DIR "$0" "$@"
+fi
+[[ -d $SOURCE && -e /run/archiso/bootmnt ]] || die "This installer only runs on the omabang live ISO."
+compgen -G "$POOL/omarchy-boot-*.pkg.tar.*" >/dev/null || die "Boot packages are missing from this ISO ($POOL)."
+
+# shellcheck source=/dev/null
+source "$OMARCHY_PATH/install/provisioning/setup-form.sh"
+
+# Latin layouts only: the disk password is typed at boot before anything else
+OMARCHY_KEYBOARD_LAYOUTS=$(grep -vE '\|(by|bg-cp1251|ge|gr|il|kazakh|kyrgyz|mk-utf|ru|tj_alt-UTF8|ua)$|\|(pinyin|mozc|hangul|chewing|cangjie5)(\||$)|^Lao\|' <<<"$OMARCHY_KEYBOARD_LAYOUTS")
+omarchy_username_taken() { getent passwd "$1" >/dev/null; }
+
+# shellcheck disable=SC2034  # password_confirmation is set by setup-form.sh
+keyboard="" keyboard_label="" username="" password="" password_confirmation="" hostname="" timezone=""
+
+# Console keymap to XKB, the same two sources Omarchy's installer uses
+keymap_dir=$(mktemp -d)
+write_vconsole() {
+  local root=$1
+  mkdir -p "$root/etc"
+  systemd-firstboot --root="$root" --force --keymap="$keyboard" >/dev/null
+  # Omarchy's own table wins where it has an entry
+  if omarchy_keymap_xkb_extra "$keyboard" >/dev/null; then
+    sed -i '/^XKB/d' "$root/etc/vconsole.conf"
+    omarchy_keymap_xkb_settings "$keyboard" >>"$root/etc/vconsole.conf"
+  elif ! grep -q '^XKBLAYOUT=' "$root/etc/vconsole.conf"; then
+    echo "XKBLAYOUT=us" >>"$root/etc/vconsole.conf"
+  fi
+}
+
+set_live_layout() {
+  local layout variant reply
+  write_vconsole "$keymap_dir"
+  layout=$(sed -n 's/^XKBLAYOUT=//p' "$keymap_dir/etc/vconsole.conf" | tr -d '"')
+  variant=$(sed -n 's/^XKBVARIANT=//p' "$keymap_dir/etc/vconsole.conf" | tr -d '"')
+  [[ $layout =~ ^[a-z,]+$ && $variant =~ ^[a-zA-Z0-9_,-]*$ ]] || die "Unexpected keyboard layout for $keyboard."
+  if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -n ${SUDO_USER:-} ]]; then
+    reply=$(runuser -u "$SUDO_USER" -- hyprctl eval \
+      "hl.config({ input = { kb_layout = \"$layout\", kb_variant = \"$variant\" } })" 2>&1) || true
+    [[ $reply == ok ]] || die "Could not switch the keyboard layout: $reply"
+  else
+    loadkeys "$keyboard" || die "Could not switch the keyboard layout."
+  fi
+}
+
+# Whole disks, without the one the live system was started from
+live_disks() {
+  local src
+  src=$(findmnt -nvo SOURCE /run/archiso/bootmnt) || return 1
+  lsblk -snrpo NAME,TYPE "$src" | awk '$2 == "disk" || $2 == "rom" { print $1 }'
+}
+
+choose_disk() {
+  local live name size type ro list=()
+  live=$(live_disks) || die "Cannot tell which disk the live system is on."
+  [[ -n $live ]] || die "Cannot tell which disk the live system is on."
+  while read -r name size type ro; do
+    [[ $type == disk && $ro == 0 && $name != /dev/zram* ]] || continue
+    grep -qxF "$name" <<<"$live" && continue
+    (( size >= MIN_BYTES )) || continue
+    list+=("$name  $(numfmt --to=iec "$size")  $(lsblk -dno MODEL "$name" | xargs)")
+  done < <(lsblk -dnbpo NAME,SIZE,TYPE,RO)
+
+  (( ${#list[@]} )) || die "No disk of at least 20 GiB to install to."
+  if (( ${#list[@]} == 1 )); then
+    disk_line=${list[0]}
+  else
+    disk_line=$(gum choose --header "Install to which disk?" "${list[@]}")
+  fi
+  disk=${disk_line%% *}
+  [[ -b $disk ]] || die "No disk chosen."
+}
+
+gum style --bold "omabang installer"
+omarchy_prompt_keyboard
+set_live_layout
+omarchy_prompt_timezone
+omarchy_prompt_username
+gum style "This password is for your user, root and disk encryption."
+omarchy_prompt_password
+omarchy_generate_hostname
+choose_disk
+
+firmware=bios
+[[ -d /sys/firmware/efi/efivars ]] && firmware=uefi
+
+printf '%s\n' "Keyboard  $keyboard_label" "Timezone  $timezone" "User      $username" \
+  "Hostname  $hostname" "Firmware  $firmware" "Disk      $disk_line" | gum style --border rounded --padding "0 1"
+lsblk -o NAME,SIZE,FSTYPE,LABEL "$disk"
+gum confirm --default=false "Erase everything on $disk? This cannot be undone." || die "Nothing was changed."
+
+if [[ -n $(lsblk -nro MOUNTPOINTS "$disk" | tr -d '[:space:]') ]] ||
+  grep -qE 'crypt|lvm|raid' <<<"$(lsblk -nro TYPE "$disk")"; then
+  die "$disk is in use. Unmount it first."
+fi
+
+cleanup() {
+  umount -R "$T" 2>/dev/null || true
+  [[ -e /dev/mapper/$MAPPER ]] && cryptsetup close "$MAPPER" 2>/dev/null || true
+  rm -rf "$keymap_dir"
+}
+[[ ! -e /dev/mapper/$MAPPER ]] && ! mountpoint -q "$T" || die "A previous install is still open. Reboot and try again."
+trap cleanup EXIT
+trap 'gum style --foreground 1 "Install failed. See $LOG" >&2' ERR
+: >"$LOG"
+
+step "Partitioning $disk"
+while read -r part; do wipefs -af "$part" >>"$LOG"; done < <(lsblk -nrpo NAME,TYPE "$disk" | awk '$2 == "part" { print $1 }')
+wipefs -af "$disk" >>"$LOG"
+sfdisk --wipe always "$disk" >>"$LOG" <<'EOF'
+label: gpt
+size=1MiB, type=21686148-6449-6E6F-744E-656564454649
+size=2GiB, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B
+type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709
+EOF
+udevadm settle
+mapfile -t parts < <(lsblk -nrpo NAME,TYPE "$disk" | awk '$2 == "part" { print $1 }')
+(( ${#parts[@]} == 3 )) || die "Partitioning $disk failed."
+esp=${parts[1]} luks=${parts[2]}
+
+step "Encrypting"
+printf '%s' "$password" | cryptsetup luksFormat --batch-mode --type luks2 --pbkdf argon2id \
+  --hash sha512 --key-size 512 --iter-time 2000 --key-file - "$luks"
+printf '%s' "$password" | cryptsetup open --allow-discards --key-file - "$luks" "$MAPPER"
+
+step "Creating filesystems"
+mkfs.fat -F32 -n OMABANG_ESP "$esp" >>"$LOG"
+mkfs.btrfs -f -L omabang "/dev/mapper/$MAPPER" >>"$LOG"
+mkdir -p "$T"
+mount "/dev/mapper/$MAPPER" "$T"
+for sub in @ @home @log @pkg; do btrfs subvolume create "$T/$sub" >>"$LOG"; done
+umount "$T"
+opts=noatime,compress=zstd:1
+mount -o "$opts,subvol=@" "/dev/mapper/$MAPPER" "$T"
+mkdir -p "$T"/{home,var/log,var/cache/pacman/pkg,boot}
+mount -o "$opts,subvol=@home" "/dev/mapper/$MAPPER" "$T/home"
+mount -o "$opts,subvol=@log" "/dev/mapper/$MAPPER" "$T/var/log"
+mount -o "$opts,subvol=@pkg" "/dev/mapper/$MAPPER" "$T/var/cache/pacman/pkg"
+mount -o umask=0077 "$esp" "$T/boot"
+
+# The squashfs, not /, so nothing from the live session is carried over
+step "Copying the system (this takes a few minutes)"
+tar -C "$SOURCE" --exclude=./home/live --exclude=./boot --xattrs --xattrs-include='*' --acls \
+  --numeric-owner -cf - . | tar -C "$T" --xattrs --xattrs-include='*' --acls --numeric-owner -xpf -
+
+step "Removing the live settings"
+rm -rf "$T/etc/systemd/system/getty@tty1.service.d"
+rm -f "$T"/etc/systemd/system/{default.target,pacman-init.service,etc-pacman.d-gnupg.mount} \
+  "$T/etc/systemd/system/multi-user.target.wants/pacman-init.service" \
+  "$T/etc/sudoers.d/10-live-nopasswd" \
+  "$T/etc/polkit-1/rules.d/50-default.rules" \
+  "$T/etc/systemd/journald.conf.d/volatile-storage.conf" \
+  "$T/etc/mkinitcpio.conf.d/archiso.conf" \
+  "$T/etc/mkinitcpio.d/linux.preset"
+sed -i 's/ nullok$//' "$T/etc/pam.d/omarchy-lock-password"
+in_target userdel live >>"$LOG" 2>&1 || true
+! grep -q '^live:' "$T/etc/passwd" || die "Could not remove the live user."
+in_target pacman -Rdd --noconfirm mkinitcpio-archiso >>"$LOG" 2>&1
+
+# Idle lock back on, and keep omabang's trims when Omarchy is upgraded
+touch "$T/etc/omabang-installed"
+sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 300/' "$T/etc/skel/.config/omarchy/shell.json"
+mkdir -p "$T/etc/pacman.d/hooks"
+cat >"$T/etc/pacman.d/hooks/omabang-trim.hook" <<'EOF'
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = omarchy
+Target = omarchy-settings
+
+[Action]
+Description = Reapplying omabang's trims...
+When = PostTransaction
+Exec = /usr/local/lib/omabang/trim
+EOF
+
+step "Configuring the system"
+genfstab -U "$T" >"$T/etc/fstab"
+# genfstab also lists active swap, which belongs to the live session
+sed -i -E '/^[^#[:space:]]+[[:space:]]+[^[:space:]]+[[:space:]]+swap[[:space:]]/d' "$T/etc/fstab"
+# The image says "uninitialized", and the boot entry needs a real ID now
+systemd-id128 new >"$T/etc/machine-id"
+write_vconsole "$T"
+ln -sfn "/usr/share/zoneinfo/$timezone" "$T/etc/localtime"
+echo "$hostname" >"$T/etc/hostname"
+printf '127.0.0.1 localhost\n::1       localhost\n127.0.1.1 %s\n' "$hostname" >"$T/etc/hosts"
+
+step "Creating $username"
+echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' >"$T/etc/skel/.bash_profile"
+in_target useradd -m -U -G wheel,video -s /bin/bash "$username"
+printf '%s:%s\n' "$username" "$password" root "$password" | in_target chpasswd
+echo '%wheel ALL=(ALL:ALL) ALL' >"$T/etc/sudoers.d/10-wheel"
+chmod 440 "$T/etc/sudoers.d/10-wheel"
+# What the live .bash_profile does on first login
+in_target runuser -l "$username" -c '
+  . /usr/share/omarchy/default/bash/env-bootstrap
+  mkdir -p ~/.config/omarchy/themes
+  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set everforest
+  bash /usr/share/omarchy/install/user/default-keyring.sh
+  omarchy-done mark finalize-user' >>"$LOG" 2>&1
+
+step "Setting up the pacman keyring"
+in_target pacman-key --init >>"$LOG" 2>&1
+in_target pacman-key --populate archlinux omarchy >>"$LOG" 2>&1
+
+step "Installing the boot loader"
+luks_uuid=$(blkid -s UUID -o value "$luks")
+cmdline="cryptdevice=UUID=$luks_uuid:$MAPPER:allow-discards root=/dev/mapper/$MAPPER zswap.enabled=0 rootflags=subvol=@ rw rootfstype=btrfs"
+mkdir -p "$T/etc/default" "$T/etc/kernel"
+sed -e "s|@@CMDLINE@@|$cmdline|" "$T/usr/share/omarchy/default/limine/default.conf" >"$T/etc/default/limine"
+[[ $firmware == uefi ]] || printf '\nENABLE_UKI=no\nENABLE_LIMINE_FALLBACK=no\n' >>"$T/etc/default/limine"
+echo "$cmdline" >"$T/etc/kernel/cmdline"
+cp "$T/usr/share/omarchy/default/limine/limine.conf" "$T/boot/limine.conf"
+
+mkdir -p "$T/root/pool"
+cp "$POOL"/* "$T/root/pool/"
+in_target bash -c 'pacman -U --noconfirm /root/pool/*.pkg.tar.zst' >>"$LOG" 2>&1
+rm -rf "$T/root/pool"
+
+if [[ $firmware == uefi ]]; then
+  in_target limine-install >>"$LOG" 2>&1
+else
+  mkdir -p "$T/boot/limine"
+  cp "$T/usr/share/limine/limine-bios.sys" "$T/boot/limine/"
+  in_target limine bios-install "$disk" >>"$LOG" 2>&1
+  mkdir -p "$T/usr/local/bin"
+  cat >"$T/usr/local/bin/omabang-limine-bios" <<'EOF'
+#!/bin/sh
+# Reinstall Limine's BIOS boot code on whichever disk holds /boot now
+set -e
+disk=$(lsblk -no PKNAME "$(findmnt -nvo SOURCE /boot)")
+limine bios-install "/dev/$disk"
+cp /usr/share/limine/limine-bios.sys /boot/limine/
+EOF
+  chmod 755 "$T/usr/local/bin/omabang-limine-bios"
+  cat >"$T/etc/pacman.d/hooks/99-omarchy-limine.hook" <<'EOF'
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = limine
+
+[Action]
+Description = Deploying Limine after upgrade...
+When = PostTransaction
+Exec = /usr/local/bin/omabang-limine-bios
+EOF
+fi
+in_target limine-mkinitcpio >>"$LOG" 2>&1
+grep -q "$luks_uuid" "$T/boot/limine.conf" || [[ $firmware == uefi ]] || die "No boot entry was written."
+[[ $firmware == bios ]] || compgen -G "$T/boot/EFI/Linux/*.efi" >/dev/null || die "No boot image was written."
+
+step "Snapshots and login"
+in_target env OMARCHY_PATH="$OMARCHY_PATH" bash -e "$OMARCHY_PATH/install/config/snapper.sh" >>"$LOG" 2>&1
+in_target omarchy-system-login "$username" --autologin >>"$LOG" 2>&1
+in_target systemctl enable greetd.service >>"$LOG" 2>&1
+in_target systemctl set-default graphical.target >>"$LOG" 2>&1
+
+# The installed system has no use for the installer
+rm -rf "$T$POOL"
+rm -f "$T/usr/local/bin/omabang-install" "$T/usr/share/applications/omabang-install.desktop"
+in_target gpgconf --homedir /etc/pacman.d/gnupg --kill all 2>/dev/null || true
+cp "$LOG" "$T/var/log/"
+
+sync
+cleanup
+trap - EXIT ERR
+gum confirm "Installed. Remove the USB stick and reboot now?" && systemctl reboot
