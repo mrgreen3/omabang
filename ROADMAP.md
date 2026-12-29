@@ -18,11 +18,11 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 9. [x] Launch and test every app (not a blocker: done as we test, and from
    user reports)
 10. [ ] Test BIOS boot and BIOS install
-11. [ ] Installer: check its own window and spinner in a VM (written, not run),
+11. [x] Installer: check its own window and spinner in a VM (written, not run),
     and the startup cover
-12. [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
+12. [x] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
     boot loader step)
-13. [ ] On an installed system: live settings gone, `omarchy update` and reboot,
+13. [x] On an installed system: live settings gone, `omarchy update` and reboot,
     snapshots in the boot menu, trims reapplied
 14. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
     and an install
