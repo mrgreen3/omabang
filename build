@@ -1591,6 +1591,18 @@ _export_gpg_publickey() {
     [[ -s "$gpg_publickey" ]] || return
 }
 
+# Name the image after the Omarchy release inside it. Only the ISO mode's
+# image_name, a local of the caller, needs rebuilding.
+_set_omarchy_version() {
+    local version
+    version="$(pacman -Q --dbpath "${pacstrap_dir}/var/lib/pacman" omarchy)" ||
+        _msg_error "Cannot read the Omarchy version from the image" 1
+    version="${version#omarchy }"
+    iso_version="${version%-*}"
+    image_name="${iso_name}-${iso_version}-${arch}.iso"
+    _msg_info "Image file name:   ${image_name}"
+}
+
 _make_version() {
     local _os_release
 
@@ -1708,6 +1720,7 @@ _build_iso_base() {
     [[ -z "${gpg_key}" ]] || _run_once _export_gpg_publickey
     _run_once _make_custom_airootfs
     _run_once _make_packages
+    _set_omarchy_version
     _run_once _make_installer_pool
     _run_once _verify_trim
     _run_once _make_version
