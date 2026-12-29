@@ -67,7 +67,8 @@ keymap_dir=$(mktemp -d)
 write_vconsole() {
   local root=$1
   mkdir -p "$root/etc"
-  systemd-firstboot --root="$root" --force --keymap="$keyboard" >/dev/null 2>>"$LOG"
+  systemd-firstboot --root="$root" --force --keymap="$keyboard" >/dev/null 2>>"$LOG" ||
+    die "Could not set the keyboard layout. See $LOG"
   # Omarchy's own table wins where it has an entry
   if omarchy_keymap_xkb_extra "$keyboard" >/dev/null; then
     sed -i '/^XKB/d' "$root/etc/vconsole.conf"
