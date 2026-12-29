@@ -10,7 +10,7 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 3. [x] Say on the site that omabang is unofficial and not supported by Omarchy,
    and ask for problems to be reported to omabang's GitHub issues
 4. [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
-5. [ ] Decide what to do with the "Set up your agent" prompt
+5. [x] Keep the "Set up your agent" prompt, with a warning on the site
 6. [ ] Shorten or cover the black screen before the desktop
 7. [ ] Remove or fix the screen recording and OCR shortcuts
 8. [ ] Remove menu entries for apps that are not shipped

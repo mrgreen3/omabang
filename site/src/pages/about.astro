@@ -25,6 +25,13 @@ import Base from '../layouts/Base.astro';
     <li>Limine boot, set up for BIOS and UEFI</li>
   </ul>
 
+  <h2>agents</h2>
+  <p>
+    Agents installed in the live session run without approval prompts, and the
+    live user has passwordless sudo, so an agent can change anything on the
+    machine, including its disks.
+  </p>
+
   <h2>updating a live session</h2>
   <p>
     The live session can write up to 6 GiB, and <code>omarchy update</code> asks
