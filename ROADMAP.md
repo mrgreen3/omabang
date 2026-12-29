@@ -18,6 +18,8 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 - [ ] Launch and test every app
 - [ ] Test BIOS boot
 - [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend
+- [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
+      is the latest as of 29 December 2026)
 - [ ] Publish the ISO on SourceForge with a SHA256
 - [ ] Add USB writing instructions and the download link to the site
 
