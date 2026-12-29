@@ -11,7 +11,8 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
    and ask for problems to be reported to omabang's GitHub issues
 4. [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
 5. [x] Keep the "Set up your agent" prompt, with a warning on the site
-6. [ ] Shorten or cover the black screen before the desktop
+6. [ ] Shorten or cover the black screen before the desktop (splash cover and
+   zstd compression written; check in a VM)
 7. [ ] Remove or fix the screen recording and OCR shortcuts
 8. [ ] Remove menu entries for apps that are not shipped
 9. [ ] Launch and test every app
