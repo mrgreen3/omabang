@@ -25,8 +25,8 @@ virtual machine.
 
 The live user is `live`, password `live`.
 
-Status: early. Boots to the desktop in a UEFI VM; most apps are untested. Screen recording and OCR shortcuts do nothing
-(tools not shipped), and Omarchy's menu still lists some apps that are not here.
+Status: early. Boots to the desktop in a UEFI VM; most apps are untested.
+Omarchy's menu still lists some apps that are not here.
 
 ## Credits
 

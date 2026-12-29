@@ -30,6 +30,5 @@ setting up LUKS and btrfs. It is still alpha.
 ## The cuts are not free
 
 Removing packages leaves references behind. Omarchy's menu still lists entries
-for apps that are no longer here, and its shortcuts for screen recording and OCR
-call tools that are not shipped. Some of that is handled at build time by
+for apps that are no longer here. Some of that is handled at build time by
 `/usr/local/lib/omabang/trim`; the rest is still on the list.
