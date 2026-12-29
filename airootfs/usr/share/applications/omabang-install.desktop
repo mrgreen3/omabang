@@ -2,6 +2,6 @@
 Type=Application
 Name=Install omabang
 Comment=Erase a disk and install omabang on it, encrypted
-Exec=omabang-install
+Exec=env OMABANG_WINDOW=1 foot --app-id=TUI.float "--title=Install omabang" --hold omabang-install
 Icon=system-software-install
 Categories=System;

@@ -22,7 +22,8 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
       boot loader step)
 - [ ] On an installed system: live settings gone, `omarchy update` and reboot,
       snapshots in the boot menu, trims reapplied
-- [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend
+- [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
+      and an install
 - [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
       is the latest as of 29 December 2026)
 - [ ] Publish the ISO on SourceForge with a SHA256
