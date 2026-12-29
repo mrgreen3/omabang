@@ -20,6 +20,17 @@ import Base from '../layouts/Base.astro';
     <li>Limine boot, set up for BIOS and UEFI</li>
   </ul>
 
+  <h2>updating a live session</h2>
+  <p>
+    The live session can write up to 6 GiB, and <code>omarchy update</code> asks
+    for 10 GiB free. To raise the limit until the next reboot:
+  </p>
+  <pre><code>sudo mount -o remount,size=12G /run/archiso/cowspace</code></pre>
+  <p>
+    That space comes out of RAM and swap. Updates are lost at reboot, and a new
+    kernel cannot be used in a live session.
+  </p>
+
   <h2>installing</h2>
   <p>
     Run <code>omabang-install</code> from the live session. It{' '}

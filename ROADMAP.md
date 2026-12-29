@@ -4,10 +4,9 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 
 ## 1. Before the first download
 
-- [ ] Verify `omarchy update` on a fresh build. Updates are lost at reboot, and
+- [ ] Verify `omarchy update` on a fresh build, after raising the live space. Updates are lost at reboot, and
       a new kernel cannot be used in a live session
-- [ ] Drop `cow_spacesize` from 12G to 4–6G, sized for installing an app rather
-      than for Omarchy's update check (see note below)
+- [x] Live `cow_spacesize` is 6G; the site says how to raise it for an update
 - [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
       and ask for problems to be reported to omabang's GitHub issues
 - [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
@@ -28,41 +27,6 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
       is the latest as of 29 December 2026)
 - [ ] Publish the ISO on SourceForge with a SHA256
 - [ ] Add USB writing instructions and the download link to the site
-
-### Note: live cowspace size and Omarchy's 10 GiB check
-
-Unhappy about `cow_spacesize=12G` being baked into `limine/limine.conf` just to
-satisfy `omarchy update`. Details, so this can be settled later:
-
-- `omarchy-update-requires-free-space` (omarchy 4.6.3) is a hard-coded
-  `df --output=avail /` against 10 GiB; `OMARCHY_UPDATE_FORCE=1` is the only
-  override. No configurable threshold in the shipped script.
-- On the live image `/` is the overlayfs root, and an overlay reports the
-  upperdir's filesystem — i.e. the cowspace tmpfs — so "free" means
-  `cow_spacesize` minus what the session has written. The ceiling must exceed
-  10 GiB even for a routine update.
-- The 10 GiB is a disk number (snapshot + download + unpacked replacements). The
-  real need here is roughly the download plus 2–3x for unpacking, and snapper is
-  absent on the live system, so 10 GiB is mostly slack.
-- Ways to test without the big ceiling: `sudo mount -o remount,size=12G
-  /run/archiso/cowspace` for that session; `OMARCHY_UPDATE_FORCE=1 omarchy
-  update`; editing the boot entry once (limine `E`, add `cow_spacesize=12G`); or
-  a disk-backed `cow_device=/dev/disk/by-label/...` (ext4/xfs/btrfs — overlayfs
-  upperdir needs xattrs, so not FAT), which also reports real free space.
-- Policy: size the ceiling for `pacman -S <app>`, not for `omarchy update`. Most
-  users will not update a throwaway session, and kernel and firmware updates
-  are pointless there. Installing an app costs its download plus 2–3x unpacked
-  (about 1 GiB for most apps, 2–3 GiB for the big ones such as LibreOffice or
-  Blender), so 4–6 GiB leaves ample room, and pacman's `CheckSpace` keeps an
-  oversized install a clean failure. A 12 GiB ceiling only serves the preflight
-  and costs low-RAM users the clean ENOSPC on write-heavy work (they get
-  OOM-killed instead).
-- A live `omarchy update` stays possible but opt-in: remount for that session, or
-  `OMARCHY_UPDATE_FORCE=1`. Worth one line in the site's live tips next to the
-  remount.
-- Ideally upstream measures the filesystem holding `/var/cache/pacman/pkg`
-  instead of `/`; a configurable threshold was proposed (PR #6432) but is not in
-  the shipped script.
 
 ## 2. Installer
 
