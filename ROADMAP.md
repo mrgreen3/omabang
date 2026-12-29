@@ -11,13 +11,14 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
    and ask for problems to be reported to omabang's GitHub issues
 4. [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
 5. [x] Keep the "Set up your agent" prompt, with a warning on the site
-6. [ ] Shorten or cover the black screen before the desktop (splash cover and
-   zstd compression written; check in a VM)
+6. [x] Cover the black screen before the desktop: splash cover and zstd
+   compression
 7. [ ] Remove or fix the screen recording and OCR shortcuts
 8. [ ] Remove menu entries for apps that are not shipped
 9. [ ] Launch and test every app
 10. [ ] Test BIOS boot and BIOS install
-11. [ ] Installer: check its own window and spinner in a VM (written, not run)
+11. [ ] Installer: check its own window and spinner in a VM (written, not run),
+    and the startup cover
 12. [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
     boot loader step)
 13. [ ] On an installed system: live settings gone, `omarchy update` and reboot,
