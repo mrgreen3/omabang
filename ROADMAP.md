@@ -28,7 +28,7 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
     enables the service of `owe`, which is not shipped (checked by hand in a VM)
 15. [x] Installer: `gum spin` for progress, `America/New_York` preselected when
     the timezone lookup fails
-16. [ ] Rebuild the ISO and check in a VM: one set of welcome notices, the new
+16. [x] Rebuild the ISO and check in a VM: one set of welcome notices, the new
     spinner, and the timezone with no network
 17. [ ] Boot into a snapshot, and upgrade Limine on a BIOS install
 18. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,

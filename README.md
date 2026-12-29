@@ -15,8 +15,8 @@ omabang is unofficial and not supported by Omarchy. Please report problems to
 
 Run `omabang-install` from the live session. It **erases a whole disk** and sets
 up LUKS encryption and btrfs, with one password for the user, root and the disk.
-It needs a disk of at least 20 GiB. So far it has only been tested in a UEFI
-virtual machine.
+It needs a disk of at least 20 GiB. So far it has only been tested in virtual
+machines.
 
 ## Build
 
@@ -25,7 +25,8 @@ virtual machine.
 
 The live user is `live`, password `live`.
 
-Status: early. Boots to the desktop in a UEFI VM; most apps are untested.
+Status: alpha. Live session and installer work in UEFI and BIOS VMs. Nothing has
+been tested on real hardware yet; reports are welcome.
 
 ## Credits
 

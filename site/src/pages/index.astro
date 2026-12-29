@@ -28,8 +28,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     to <a href="https://github.com/mrgreen3/omabang/issues">omabang's GitHub issues</a>, not to Omarchy.
   </p>
   <p>
-    <strong>Alpha.</strong> So far it has only been booted in a UEFI virtual
-    machine (live session and installer), and most apps are untested. The ISO download is coming soon on
+    <strong>Alpha.</strong> The live session and the installer work in virtual
+    machines, UEFI and BIOS. <strong>Nothing has been tested on real hardware
+    yet</strong>, so that is what is needed next. The ISO download is coming soon on
     SourceForge; until then you can <a href={url('/about/')}>build it yourself</a>.
   </p>
 
