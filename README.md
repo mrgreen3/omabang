@@ -4,6 +4,8 @@ A lean Omarchy live ISO with an installer, built from ArchBang's ISO profile.
 
 Website: https://mrgreen.blog/omabang/
 
+Download, checksum and USB instructions: https://mrgreen.blog/omabang/about/#download
+
 Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
 No office suite or chat apps, no dev tooling.

@@ -15,6 +15,23 @@ import Base from '../layouts/Base.astro';
     <a href="https://github.com/mrgreen3/omabang/issues">omabang's GitHub issues</a>, not to Omarchy.
   </p>
 
+  <h2 id="download">download</h2>
+  <p>
+    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-x86_64.iso/download">omabang-4.6.3-x86_64.iso</a> (1.7 GB, SourceForge). Check it
+    before writing it:
+  </p>
+  <pre><code>echo "c3964b264fe059d872844c18b71179e196ffef999e3dc009f0d67fbf2e978693  omabang-4.6.3-x86_64.iso" | sha256sum -c</code></pre>
+
+  <h2>writing a USB stick</h2>
+  <p>
+    Find the stick with <code>lsblk</code>, then replace <code>/dev/sdX</code>{' '}
+    with it (the whole device, not a partition).{' '}
+    <strong>This erases the stick</strong>, and the wrong device name erases
+    another disk.
+  </p>
+  <pre><code>sudo dd if=omabang-4.6.3-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+  <p>Turn Secure Boot off, then boot from the stick.</p>
+
   <h2>what is here</h2>
   <ul>
     <li>Hyprland and the Omarchy shell and desktop keybindings</li>

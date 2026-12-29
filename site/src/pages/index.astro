@@ -30,8 +30,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   <p>
     <strong>Alpha.</strong> The live session and the installer work in virtual
     machines, UEFI and BIOS. <strong>Nothing has been tested on real hardware
-    yet</strong>, so that is what is needed next. The ISO download is coming soon on
-    SourceForge; until then you can <a href={url('/about/')}>build it yourself</a>.
+    yet</strong>, so that is what is needed next. <a href={url('/about/#download')}>Download the ISO</a>.
   </p>
 
   <img src={url('/shots/desktop.webp')} width="1280" height="800"

@@ -35,8 +35,8 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
     and an install
 19. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
     is the latest as of 29 December 2026)
-20. [ ] Publish the ISO on SourceForge with a SHA256
-21. [ ] Add USB writing instructions and the download link to the site
+20. [x] Publish the ISO on SourceForge with a SHA256
+21. [x] Add USB writing instructions and the download link to the site
 
 ## 2. Installer
 
