@@ -19,6 +19,8 @@ wl-clipboard
 gpu-screen-recorder
 tesseract
 tesseract-data-eng
+zbar
+omacut
 wtype
 brightnessctl
 imagemagick
