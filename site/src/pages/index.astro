@@ -19,13 +19,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     <img class="logo" src={url('/logo.png')} width="765" height="153" alt="omabang" />
   </h1>
   <p class="dim">
-    A lean, live-only Omarchy ISO, built from ArchBang's archiso profile.
+    A lean Omarchy live ISO with an installer, built from ArchBang's archiso profile.
     Hyprland and the Omarchy shell, a terminal, a browser and a few small apps.
-    No office suite or chat apps, no dev tooling, no installer.
+    No office suite or chat apps, no dev tooling.
   </p>
   <p>
     <strong>Alpha.</strong> So far it has only been booted in a UEFI virtual
-    machine, and most apps are untested. The ISO download is coming soon on
+    machine (live session and installer), and most apps are untested. The ISO download is coming soon on
     SourceForge; until then you can <a href={url('/about/')}>build it yourself</a>.
   </p>
 

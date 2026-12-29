@@ -1,10 +1,10 @@
 ---
 title: What omabang is
 date: 2026-12-28
-summary: A live ISO that is only the parts of Omarchy that a live session needs.
+summary: A live ISO that is only the parts of Omarchy that a live session needs, plus an installer.
 ---
 
-omabang is Omarchy, minus the installation and minus most of the apps.
+omabang is Omarchy, minus most of the apps.
 
 Omarchy ships a large, opinionated set: office, chat, media, development
 tooling, a browser with a profile, and an installer that finalises a user. For a
@@ -24,7 +24,8 @@ Omarchy's own themes are swapped for four from
 [Pristine](https://bjarneo.github.io/pristine/) by
 [bjarneo](https://github.com/bjarneo): Everforest (the default), Catppuccin,
 Gruvbox and Nord. The result is a live environment that looks and behaves much like Omarchy,
-without pretending to be a distro you install. It is still alpha.
+and `omabang-install` can put it on a disk, erasing the whole disk and
+setting up LUKS and btrfs. It is still alpha.
 
 ## The cuts are not free
 

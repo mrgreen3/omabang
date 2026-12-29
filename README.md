@@ -1,12 +1,19 @@
 # omabang
 
-A lean, live-only Omarchy ISO, built from ArchBang's ISO profile.
+A lean Omarchy live ISO with an installer, built from ArchBang's ISO profile.
 
 Website: https://mrgreen.blog/omabang/
 
 Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
-No office suite or chat apps, no dev tooling, no installer.
+No office suite or chat apps, no dev tooling.
+
+## Install
+
+Run `omabang-install` from the live session. It **erases a whole disk** and sets
+up LUKS encryption and btrfs, with one password for the user, root and the disk.
+It needs a disk of at least 20 GiB. So far it has only been tested in a UEFI
+virtual machine.
 
 ## Build
 

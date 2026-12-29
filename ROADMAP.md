@@ -16,7 +16,12 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 - [ ] Remove or fix the screen recording and OCR shortcuts
 - [ ] Remove menu entries for apps that are not shipped
 - [ ] Launch and test every app
-- [ ] Test BIOS boot
+- [ ] Test BIOS boot and BIOS install
+- [ ] Installer: own window, and a spinner while the system installs
+- [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
+      boot loader step)
+- [ ] On an installed system: live settings gone, `omarchy update` and reboot,
+      snapshots in the boot menu, trims reapplied
 - [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend
 - [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
       is the latest as of 29 December 2026)
@@ -60,28 +65,13 @@ satisfy `omarchy update`. Details, so this can be settled later:
 
 ## 2. Installer
 
-`omabang-install` is written (branch `installer`). It erases a whole disk and
-sets up LUKS and btrfs. A UEFI install in a VM booted to the desktop.
-
-Done:
+`omabang-install` ships in the first download. It erases a whole disk and sets
+up LUKS and btrfs. A UEFI install in a VM booted to the desktop; what is left to
+do is in section 1.
 
 - [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
 - [x] Disk encryption: always on, one password for user, root and disk
-
-Next:
-
-- [ ] Run the installer in its own window, not in an existing terminal
-- [ ] Show a spinner while the system installs, so it is clear it is working
-- [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
-      boot loader step)
-- [ ] Test BIOS install
-- [ ] Verify the live settings are gone on an installed system (`sudo` asks for
-      a password; still to check: `live` account, idle lock)
-- [ ] Run `omarchy update` on an installed system and reboot
-- [ ] Check snapshots appear in the boot menu
-- [ ] Check the trims are reapplied after an Omarchy upgrade
-- [ ] Test on real hardware
-- [ ] Rewrite the "live-only, no installer" wording in the README and site
+- [x] README and site wording
 
 ## 3. Agent (OpenCode)
 

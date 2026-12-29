@@ -5,9 +5,9 @@ import Base from '../layouts/Base.astro';
 <Base title="about">
   <h1>about</h1>
   <p>
-    omabang is a live-only ISO: Omarchy's Hyprland desktop on an Arch base, with
-    the package list cut right back. It exists to try Omarchy without installing
-    anything and without dragging in a full desktop. It is alpha software.
+    omabang is a live ISO with an installer: Omarchy's Hyprland desktop on an Arch base, with
+    the package list cut right back. Try Omarchy from a USB stick, or install it,
+    without dragging in a full desktop. It is alpha software.
   </p>
 
   <h2>what is here</h2>
@@ -20,9 +20,16 @@ import Base from '../layouts/Base.astro';
     <li>Limine boot, set up for BIOS and UEFI</li>
   </ul>
 
+  <h2>installing</h2>
+  <p>
+    Run <code>omabang-install</code> from the live session. It{' '}
+    <strong>erases a whole disk</strong> and sets up LUKS encryption and btrfs,
+    with one password for the user, root and the disk. It needs at least 20 GiB
+    and has only been tested in a UEFI virtual machine.
+  </p>
+
   <h2>what is not</h2>
   <ul>
-    <li>no installer — this is a live session, not a distro to put on disk</li>
     <li>no office suite or chat apps</li>
     <li>no dev tooling beyond the shells' own defaults</li>
     <li>no dock: apps are on Super+Alt+Space and in the Omarchy menu</li>

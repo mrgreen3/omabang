@@ -29,7 +29,7 @@ ${post.data.summary ? `      <description>${escape(post.data.summary)}</descript
   <channel>
     <title>omabang</title>
     <link>${home}</link>
-    <description>A lean, live-only Omarchy ISO.</description>
+    <description>A lean Omarchy live ISO with an installer.</description>
     <language>en</language>
 ${items}
   </channel>
