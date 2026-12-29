@@ -11,7 +11,7 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 - [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
       and ask for problems to be reported to omabang's GitHub issues
 - [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
-- [ ] Decide what to do with the "Set up your agent" prompt (see Agent)
+- [ ] Decide what to do with the "Set up your agent" prompt
 - [ ] Shorten or cover the black screen before the desktop
 - [ ] Remove or fix the screen recording and OCR shortcuts
 - [ ] Remove menu entries for apps that are not shipped
@@ -73,19 +73,6 @@ do is in section 1.
 - [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
 - [x] Disk encryption: always on, one password for user, root and disk
 - [x] README and site wording
-
-## 3. Agent (OpenCode)
-
-Omarchy already has agent support, including installing an agent on demand.
-
-- [ ] Decide: ship OpenCode in the ISO (about 100 MB to download, 254 MB
-      installed), or install it on demand (uses RAM in a live session and is
-      lost at reboot)
-- [ ] Make it safe first. Omarchy starts OpenCode with `--auto` (no approval
-      prompts), and the live user has passwordless sudo, so an agent could act
-      as root on the machine's disks
-- [ ] Never put API keys or accounts in the image
-- [ ] Consider a local model option
 
 ## Ideas
 
