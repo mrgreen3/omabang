@@ -4,29 +4,29 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 
 ## 1. Before the first download
 
-- [ ] Verify `omarchy update` on a fresh build, after raising the live space. Updates are lost at reboot, and
-      a new kernel cannot be used in a live session
-- [x] Live `cow_spacesize` is 6G; the site says how to raise it for an update
-- [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
-      and ask for problems to be reported to omabang's GitHub issues
-- [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
-- [ ] Decide what to do with the "Set up your agent" prompt
-- [ ] Shorten or cover the black screen before the desktop
-- [ ] Remove or fix the screen recording and OCR shortcuts
-- [ ] Remove menu entries for apps that are not shipped
-- [ ] Launch and test every app
-- [ ] Test BIOS boot and BIOS install
-- [ ] Installer: check its own window and spinner in a VM (written, not run)
-- [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
-      boot loader step)
-- [ ] On an installed system: live settings gone, `omarchy update` and reboot,
-      snapshots in the boot menu, trims reapplied
-- [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
-      and an install
-- [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
-      is the latest as of 29 December 2026)
-- [ ] Publish the ISO on SourceForge with a SHA256
-- [ ] Add USB writing instructions and the download link to the site
+1. [ ] Verify `omarchy update` on a fresh build, after raising the live space. Updates are lost at reboot, and
+   a new kernel cannot be used in a live session
+2. [x] Live `cow_spacesize` is 6G; the site says how to raise it for an update
+3. [ ] Say on the site that omabang is unofficial and not supported by Omarchy,
+   and ask for problems to be reported to omabang's GitHub issues
+4. [x] Fix the clock: the live image is on UTC (was `America/Montreal`)
+5. [ ] Decide what to do with the "Set up your agent" prompt
+6. [ ] Shorten or cover the black screen before the desktop
+7. [ ] Remove or fix the screen recording and OCR shortcuts
+8. [ ] Remove menu entries for apps that are not shipped
+9. [ ] Launch and test every app
+10. [ ] Test BIOS boot and BIOS install
+11. [ ] Installer: check its own window and spinner in a VM (written, not run)
+12. [ ] Rebuild the ISO with the machine ID fix (`omabang-291226` fails at the
+    boot loader step)
+13. [ ] On an installed system: live settings gone, `omarchy update` and reboot,
+    snapshots in the boot menu, trims reapplied
+14. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
+    and an install
+15. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
+    is the latest as of 29 December 2026)
+16. [ ] Publish the ISO on SourceForge with a SHA256
+17. [ ] Add USB writing instructions and the download link to the site
 
 ## 2. Installer
 
@@ -34,22 +34,22 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 up LUKS and btrfs. A UEFI install in a VM booted to the desktop; what is left to
 do is in section 1.
 
-- [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
-- [x] Disk encryption: always on, one password for user, root and disk
-- [x] README and site wording
+18. [x] Choose the base: ArchBang's copy method with Omarchy's questions up front
+19. [x] Disk encryption: always on, one password for user, root and disk
+20. [x] README and site wording
 
 ## Ideas
 
 Not planned yet.
 
-- Keyboard, language and timezone choice at first boot
-- Replace one of the two similar mountain wallpapers
-- Theme previews taken from omabang itself
-- USB persistence, so settings and Wi-Fi survive a reboot
-- Secure Boot signing
-- NVIDIA support
-- Automated VM boot test after each build
-- Release notes and a regular rebuild against newer Omarchy snapshots
+21. Keyboard, language and timezone choice at first boot
+22. Replace one of the two similar mountain wallpapers
+23. Theme previews taken from omabang itself
+24. USB persistence, so settings and Wi-Fi survive a reboot
+25. Secure Boot signing
+26. NVIDIA support
+27. Automated VM boot test after each build
+28. Release notes and a regular rebuild against newer Omarchy snapshots
 
 ## Not planned
 
