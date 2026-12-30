@@ -1591,14 +1591,15 @@ _export_gpg_publickey() {
     [[ -s "$gpg_publickey" ]] || return
 }
 
-# Name the image after the Omarchy release inside it. Only the ISO mode's
+# Name the image after the Omarchy release inside it and the build date, so a
+# rebuild on the same release does not replace an earlier upload. Only the ISO mode's
 # image_name, a local of the caller, needs rebuilding.
 _set_omarchy_version() {
     local version
     version="$(pacman -Q --dbpath "${pacstrap_dir}/var/lib/pacman" omarchy)" ||
         _msg_error "Cannot read the Omarchy version from the image" 1
     version="${version#omarchy }"
-    iso_version="${version%-*}"
+    printf -v iso_version '%s-%(%d%m%y)T' "${version%-*}" "${SOURCE_DATE_EPOCH}"
     image_name="${iso_name}-${iso_version}-${arch}.iso"
     _msg_info "Image file name:   ${image_name}"
 }

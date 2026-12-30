@@ -5,7 +5,7 @@ iso_name="omabang"
 iso_label="OMABANG_$(date +%d%m%y)"
 iso_publisher="omabang"
 iso_application="omabang Live ISO"
-# build replaces this with the version of the omarchy package in the image
+# build replaces this with the omarchy package version and the build date
 iso_version="$(date +%d%m%y)"
 install_dir="arch"
 buildmodes=("iso")
