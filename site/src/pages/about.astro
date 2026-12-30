@@ -22,10 +22,10 @@ import Base from '../layouts/Base.astro';
 
   <h2 id="download">download</h2>
   <p>
-    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-x86_64.iso/download">omabang-4.6.3-x86_64.iso</a> (1.7 GB, SourceForge). Check it
+    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-x86_64.iso/download">omabang-4.6.3-x86_64.iso</a> (1.8 GB, SourceForge). Check it
     before writing it:
   </p>
-  <pre><code>echo "c3964b264fe059d872844c18b71179e196ffef999e3dc009f0d67fbf2e978693  omabang-4.6.3-x86_64.iso" | sha256sum -c</code></pre>
+  <pre><code>echo "23b4d51ee730034ae5cfb8c937ad27888e0e32770c931f9f0bf9593b8524281f  omabang-4.6.3-x86_64.iso" | sha256sum -c</code></pre>
 
   <h2>writing a USB stick</h2>
   <p>
@@ -42,6 +42,7 @@ import Base from '../layouts/Base.astro';
     <li>Hyprland and the Omarchy shell and desktop keybindings</li>
     <li>Foot, Chromium, Files (Folio), Text Editor (Plain)</li>
     <li>Write, Calculator, Document Viewer, Media Viewer, cliamp, Screenshot, Disks, fastfetch</li>
+    <li>Neovim with Omarchy's LazyVim setup</li>
     <li>four themes: Everforest (default), Catppuccin, Gruvbox and Nord</li>
     <li>pipewire, NetworkManager, bluez, udisks2</li>
     <li>Limine boot, set up for BIOS and UEFI</li>
@@ -76,7 +77,7 @@ import Base from '../layouts/Base.astro';
 
   <h2>testing so far</h2>
   <ul>
-    <li>UEFI virtual machine: live session, install (with no network), unlock and desktop</li>
+    <li>UEFI virtual machine: live session; install (with no network), unlock and desktop on an earlier build</li>
     <li>BIOS virtual machine, on an earlier build: CD and USB boot, install, unlock</li>
     <li>on an installed system: <code>omarchy update</code> and snapshots in the boot menu</li>
   </ul>
@@ -93,7 +94,7 @@ import Base from '../layouts/Base.astro';
   <h2>what is not</h2>
   <ul>
     <li>no office suite or chat apps</li>
-    <li>no dev tooling beyond the shells' own defaults</li>
+    <li>no dev tooling beyond Neovim</li>
     <li>no dock: apps are on Super+Alt+Space and in the Omarchy menu</li>
   </ul>
 
