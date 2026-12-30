@@ -8,7 +8,8 @@ Download, checksum and USB instructions: https://mrgreen.blog/omabang/about/#dow
 
 Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
-No office suite or chat apps, no dev tooling.
+No office suite or chat apps. Neovim, with Omarchy's LazyVim setup, is the only
+dev tool.
 
 omabang is unofficial and not supported by Omarchy. Please report problems to
 [omabang's issues](https://github.com/mrgreen3/omabang/issues), not to Omarchy.
@@ -27,8 +28,8 @@ machines.
 
 The live user is `live`, password `live`.
 
-Status: alpha. Live session and installer work in UEFI and BIOS VMs. Nothing has
-been tested on real hardware yet; reports are welcome.
+Status: alpha. Live session and installer work in UEFI and BIOS VMs. The live
+session has booted on one real machine, a Chromebook; reports are welcome.
 
 ## Credits
 

@@ -18,6 +18,11 @@ grep -q '^omarchy_preinstalled_bindings' /etc/skel/.config/hypr/hyprland.lua ||
 # No idle lock on a live system (the installer marks an installed one)
 [[ -e /etc/omabang-installed ]] || sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
 
+# Window gaps: 3 inner and outer
+looknfeel=/etc/skel/.config/hypr/looknfeel.lua
+grep -q '^hl\.config({ general = { gaps_in' "$looknfeel" ||
+  printf '\nhl.config({ general = { gaps_in = 3, gaps_out = 3 } })\n' >>"$looknfeel"
+
 # No dock: the apps grid stays on Super+Alt+Space and in the Omarchy menu
 shell=/etc/skel/.config/omarchy/shell.json
 jq '.dock.visibility = "off"' "$shell" >"$shell.tmp"

@@ -39,6 +39,7 @@ folio
 plain
 omasnap
 cliamp
+omarchy-nvim
 omaview
 omacalc
 omawrite
@@ -56,6 +57,7 @@ woff2-font-awesome
 ## === AUDIO ===
 pipewire
 pipewire-pulse
+pipewire-alsa
 wireplumber
 pamixer
 rtkit
@@ -92,6 +94,7 @@ polkit
 libsecret
 gvfs
 udisks2
+omarchy-power-profiles-daemon
 dosfstools
 ntfs-3g
 

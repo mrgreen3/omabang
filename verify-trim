@@ -23,6 +23,7 @@ lacks() {
 
 has "$skel/hypr/hyprland.lua" '^omarchy_preinstalled_bindings = false' "app keybindings not disabled"
 has "$skel/omarchy/shell.json" '"lock":[[:space:]]*0([^0-9]|$)' "idle lock not disabled"
+has "$skel/hypr/looknfeel.lua" '^hl\.config\(\{ general = \{ gaps_in = 3, gaps_out = 3 \} \}\)' "window gaps not set to 3"
 jq -e '.dock.visibility == "off"' "$skel/omarchy/shell.json" >/dev/null 2>&1 || fail "dock not disabled"
 
 for app in omarchy-terminal omarchy-browser; do

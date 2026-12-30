@@ -32,11 +32,25 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
     spinner, and the timezone with no network
 17. [ ] Boot into a snapshot, and upgrade Limine on a BIOS install
 18. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
-    and an install
+    and an install. The live session boots on a Chromebook
+    (29 December 2026), and sound works there with `pipewire-alsa` added. That
+    test turned up the items under section 1a
 19. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
     is the latest as of 29 December 2026)
 20. [x] Publish the ISO on SourceForge with a SHA256
 21. [x] Add USB writing instructions and the download link to the site
+
+## 1a. From the Chromebook test
+
+Fixed and checked in a UEFI VM on 30 December 2026 (battery widget with a
+simulated battery). Not yet rechecked on the Chromebook.
+
+- [x] cliamp does not run: `pipewire-alsa` added (installing it gave sound on the
+  Chromebook)
+- [x] No battery widget: `omarchy-power-profiles-daemon` added, which brings
+  `upower`
+- [x] Window gaps of 3, inner and outer
+- [x] Neovim: `omarchy-nvim` added (Omarchy's LazyVim setup)
 
 ## 2. Installer
 
