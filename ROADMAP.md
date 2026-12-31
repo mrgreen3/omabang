@@ -30,6 +30,9 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
     the timezone lookup fails
 16. [x] Rebuild the ISO and check in a VM: one set of welcome notices, the new
     spinner, and the timezone with no network
+
+    31 December 2026: `omarchy-update` works on an installed system (UEFI VM,
+    `omabang-4.6.3-311226`).
 17. [ ] Boot into a snapshot, and upgrade Limine on a BIOS install
 18. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
     and an install. The live session boots on a Chromebook
@@ -51,6 +54,9 @@ simulated battery). Not yet rechecked on the Chromebook.
   `upower`
 - [x] Window gaps of 3, inner and outer
 - [x] Neovim: `omarchy-nvim` added (Omarchy's LazyVim setup)
+- [ ] Installing a package from the menu fails in the live session until the
+  pacman databases are updated (the image ships without them). Workaround:
+  `sudo pacman -Sy` first
 
 ## 2. Installer
 
