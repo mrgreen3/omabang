@@ -71,8 +71,8 @@ left to do is in section 1.
 ## 3. Installed system is Omarchy
 
 The live session is omabang. Once installed, it is Omarchy, with no omabang
-branding left. The trims (apps left out, themes, gaps, no dock) stay: they are
-choices, not branding.
+branding left. Our look and themes stay (the four themes and wallpapers, gaps,
+no dock), as do the apps left out. Everything else that is omabang goes.
 
 33. [ ] Screensaver and About art: restore Omarchy's (`logo.txt`, `icon.txt`
     and the skel copies) before the installer creates the user. Trim has to keep
@@ -84,7 +84,7 @@ choices, not branding.
     the install log and the disk labels
 37. [ ] The trim hook reruns on every Omarchy upgrade: make sure it does not put
     the omabang art or splash back
-38. [ ] README and site: say that installing gives you Omarchy, lean, and that
+38. [ ] README and site: say that installing gives you Omarchy, lean, with our look, and that
     problems still come to omabang's issues, not Omarchy's
 39. [ ] Check in a VM, after install and after `omarchy update`: no omabang left
     on screen or in `grep -ri omabang /etc /usr /boot`
