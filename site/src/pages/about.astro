@@ -22,10 +22,10 @@ import Base from '../layouts/Base.astro';
 
   <h2 id="download">download</h2>
   <p>
-    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-x86_64.iso/download">omabang-4.6.3-x86_64.iso</a> (1.8 GB, SourceForge). Check it
+    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-311226-x86_64.iso/download">omabang-4.6.3-311226-x86_64.iso</a> (1.8 GB, SourceForge). Check it
     before writing it:
   </p>
-  <pre><code>echo "23b4d51ee730034ae5cfb8c937ad27888e0e32770c931f9f0bf9593b8524281f  omabang-4.6.3-x86_64.iso" | sha256sum -c</code></pre>
+  <pre><code>echo "ec0db47838ceef623fa5752d26e711e23b4cd039bb937ec1dcb8d7f753955d58  omabang-4.6.3-311226-x86_64.iso" | sha256sum -c</code></pre>
 
   <h2>writing a USB stick</h2>
   <p>
@@ -34,7 +34,7 @@ import Base from '../layouts/Base.astro';
     <strong>This erases the stick</strong>, and the wrong device name erases
     another disk.
   </p>
-  <pre><code>sudo dd if=omabang-4.6.3-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+  <pre><code>sudo dd if=omabang-4.6.3-311226-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
   <p>Turn Secure Boot off, then boot from the stick.</p>
 
   <h2>what is here</h2>
