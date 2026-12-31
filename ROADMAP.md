@@ -4,8 +4,8 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 
 ## 1. Before the first download
 
-1. [ ] Verify `omarchy update` on a fresh build, after raising the live space. Updates are lost at reboot, and
-   a new kernel cannot be used in a live session
+1. [x] `omarchy update` in a live session: fails, a known limit. Updates are lost
+   at reboot, and a new kernel cannot be used. It works on an installed system
 2. [x] Live `cow_spacesize` is 6G; the site says how to raise it for an update
 3. [x] Say on the site that omabang is unofficial and not supported by Omarchy,
    and ask for problems to be reported to omabang's GitHub issues
@@ -33,13 +33,14 @@ omabang is alpha. This is the direction, not a promise, and there are no dates.
 
     31 December 2026: `omarchy-update` works on an installed system (UEFI VM,
     `omabang-4.6.3-311226`).
-17. [ ] Boot into a snapshot, and upgrade Limine on a BIOS install
-18. [ ] Test on real hardware: graphics, Wi-Fi, Bluetooth, sound, suspend,
-    and an install. The live session boots on a Chromebook
+17. [ ] Upgrade Limine on a BIOS install. Booting into a snapshot works (UEFI VM,
+    31 December 2026); restoring one is not tested
+18. [x] Real hardware testing (graphics, Wi-Fi, Bluetooth, sound, suspend,
+    install) is left to users. The live session boots on a Chromebook
     (29 December 2026), and sound works there with `pipewire-alsa` added. That
     test turned up the items under section 1a
-19. [ ] Check the ISO is on the latest Omarchy release before publishing (4.6.3
-    is the latest as of 29 December 2026)
+19. [x] Before publishing, `isoupload omabang` checks that the ISO is on the
+    latest Omarchy release and stops if it is not
 20. [x] Publish the ISO on SourceForge with a SHA256
 21. [x] Add USB writing instructions and the download link to the site
 
