@@ -57,13 +57,9 @@ import Base from '../layouts/Base.astro';
 
   <h2>updating a live session</h2>
   <p>
-    The live session can write up to 6 GiB, and <code>omarchy update</code> asks
-    for 10 GiB free. To raise the limit until the next reboot:
-  </p>
-  <pre><code>sudo mount -o remount,size=12G /run/archiso/cowspace</code></pre>
-  <p>
-    That space comes out of RAM and swap. Updates are lost at reboot, and a new
-    kernel cannot be used in a live session.
+    <code>omarchy update</code> does not work in a live session. Updates are lost
+    at reboot, and a new kernel cannot be used. Install omabang to keep it up to
+    date.
   </p>
 
   <h2>installing</h2>
@@ -77,16 +73,15 @@ import Base from '../layouts/Base.astro';
 
   <h2>testing so far</h2>
   <ul>
-    <li>UEFI virtual machine: live session; install (with no network), unlock and desktop on an earlier build</li>
+    <li>UEFI virtual machine: live session, install, unlock and desktop; install with no network on an earlier build</li>
     <li>BIOS virtual machine, on an earlier build: CD and USB boot, install, unlock</li>
-    <li>on an installed system: <code>omarchy update</code> and snapshots in the boot menu</li>
+    <li>on an installed system: <code>omarchy update</code> and booting into a snapshot (UEFI)</li>
   </ul>
 
   <h2>real hardware testing needed</h2>
   <p>
     So far the live session has booted on one real machine, a Chromebook. Reports are wanted on graphics,
-    Wi-Fi, Bluetooth, sound, suspend and installing. Booting into a snapshot and
-    updating a live session are also untested. Please say what machine you used
+    Wi-Fi, Bluetooth, sound, suspend and installing. Please say what machine you used
     in <a href="https://github.com/mrgreen3/omabang/issues">the issues</a>,
     including when everything works.
   </p>
