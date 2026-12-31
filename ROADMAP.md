@@ -68,6 +68,27 @@ left to do is in section 1.
 23. [x] Disk encryption: always on, one password for user, root and disk
 24. [x] README and site wording
 
+## 3. Installed system is Omarchy
+
+The live session is omabang. Once installed, it is Omarchy, with no omabang
+branding left. The trims (apps left out, themes, gaps, no dock) stay: they are
+choices, not branding.
+
+33. [ ] Screensaver and About art: restore Omarchy's (`logo.txt`, `icon.txt`
+    and the skel copies) before the installer creates the user. Trim has to keep
+    the originals, as the installer works offline
+34. [ ] Startup cover: restore Omarchy's picture in place of the omabang splash
+35. [ ] Remove `IMAGE_ID` and `IMAGE_VERSION` from `os-release`
+36. [ ] Rename or remove what still says omabang: the trim hook and
+    `/usr/local/lib/omabang`, `/etc/omabang-installed`, `omabang-limine-bios`,
+    the install log and the disk labels
+37. [ ] The trim hook reruns on every Omarchy upgrade: make sure it does not put
+    the omabang art or splash back
+38. [ ] README and site: say that installing gives you Omarchy, lean, and that
+    problems still come to omabang's issues, not Omarchy's
+39. [ ] Check in a VM, after install and after `omarchy update`: no omabang left
+    on screen or in `grep -ri omabang /etc /usr /boot`
+
 ## Ideas
 
 Not planned yet.
