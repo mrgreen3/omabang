@@ -223,6 +223,14 @@ When = PostTransaction
 Exec = /usr/local/lib/omabang/trim
 EOF
 
+# Installed, this is Omarchy: its own art and startup cover, and no image name.
+# Before useradd copies the skel and the boot image takes in os-release
+while read -r file; do
+  cp -p "$T/usr/local/lib/omabang/originals/$file" "$T/$file"
+done < <(cd "$T/usr/local/lib/omabang/originals" && find . -type f)
+rm -rf "$T"/usr/local/lib/omabang/{originals,branding}
+sed -i '/^IMAGE_\(ID\|VERSION\)=/d' "$T/etc/os-release"
+
 step "Configuring the system"
 genfstab -U "$T" >"$T/etc/fstab"
 # genfstab also lists active swap, which belongs to the live session

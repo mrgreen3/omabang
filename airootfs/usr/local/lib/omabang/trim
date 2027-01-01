@@ -36,9 +36,6 @@ for dir in /etc/skel/.local/share/applications /usr/share/omarchy/applications; 
   done
 done
 
-# Omarchy's startup cover shows the omabang boot splash instead of its logo
-sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omabang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
-
 # owe (video wallpapers) is not shipped. Enabling its service failed first-run, which
 # then ran again at every login and stacked up another set of welcome notices
 units=/usr/share/omarchy/install/user/first-run/enable-user-units.sh
@@ -62,9 +59,24 @@ sed -i -E '/^[[:space:]]*"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"/
 # Nor their shortcuts
 sed -i -E '/"(Share|Herdr keybindings)"/d' /usr/share/omarchy/default/hypr/bindings/utilities.lua
 
-# Omabang art for the screensaver and About, also used when either is reset
-art=/usr/local/lib/omabang/branding
-cp "$art/screensaver.txt" /etc/skel/.config/omarchy/branding/screensaver.txt
-cp "$art/about.txt" /etc/skel/.config/omarchy/branding/about.txt
-cp "$art/screensaver.txt" /usr/share/omarchy/logo.txt
-cp "$art/about.txt" /usr/share/omarchy/icon.txt
+# Omabang branding is for the live session only: an installed system is Omarchy
+if [[ ! -e /etc/omabang-installed ]]; then
+  # Keep Omarchy's files for the installer to put back
+  originals=/usr/local/lib/omabang/originals
+  for file in /usr/bin/omarchy-launch-shell /usr/share/omarchy/{logo,icon}.txt \
+    /etc/skel/.config/omarchy/branding/{screensaver,about}.txt; do
+    [[ -e $originals$file ]] && continue
+    mkdir -p "$originals${file%/*}"
+    cp -p "$file" "$originals$file"
+  done
+
+  # Omarchy's startup cover shows the omabang boot splash instead of its logo
+  sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omabang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
+
+  # Omabang art for the screensaver and About, also used when either is reset
+  art=/usr/local/lib/omabang/branding
+  cp "$art/screensaver.txt" /etc/skel/.config/omarchy/branding/screensaver.txt
+  cp "$art/about.txt" /etc/skel/.config/omarchy/branding/about.txt
+  cp "$art/screensaver.txt" /usr/share/omarchy/logo.txt
+  cp "$art/about.txt" /usr/share/omarchy/icon.txt
+fi
