@@ -8,4 +8,4 @@ Target = omarchy-settings
 [Action]
 Description = Trimming Omarchy's defaults for a live ISO...
 When = PostTransaction
-Exec = /usr/local/lib/omabang/trim
+Exec = /usr/local/lib/omarchy-bang/trim

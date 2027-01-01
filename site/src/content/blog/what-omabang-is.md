@@ -31,4 +31,4 @@ setting up LUKS and btrfs. It is still alpha.
 
 Removing packages leaves references behind, such as menu entries and shortcuts
 for apps that are no longer here. These are handled at build time by
-`/usr/local/lib/omabang/trim`.
+`/usr/local/lib/omarchy-bang/trim`.

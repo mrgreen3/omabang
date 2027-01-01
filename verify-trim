@@ -1,10 +1,10 @@
 #!/bin/bash
-# Run by build: confirm every edit made by airootfs/usr/local/lib/omabang/trim is
+# Run by build: confirm every edit made by airootfs/usr/local/lib/omarchy-bang/trim is
 # in the image. A failing pacman hook does not stop the build, and a sed that no
 # longer matches upstream changes nothing, so check the result here.
 # Usage: verify-trim <airootfs directory>
 root=${1:?usage: verify-trim <airootfs directory>}
-src=$(dirname "$(readlink -f "$0")")/airootfs/usr/local/lib/omabang
+src=$(dirname "$(readlink -f "$0")")/airootfs/usr/local/lib/omarchy-bang
 omarchy=$root/usr/share/omarchy
 skel=$root/etc/skel/.config
 failed=0
@@ -36,9 +36,9 @@ for app in omarchy-terminal omarchy-browser; do
   ((found)) || fail "$app.desktop not found"
 done
 
-has "$root/usr/bin/omarchy-launch-shell" 'setup_picture:-/usr/local/lib/omabang/branding/splash\.png' "startup cover does not use the omabang splash"
+has "$root/usr/bin/omarchy-launch-shell" 'setup_picture:-/usr/local/lib/omarchy-bang/branding/splash\.png' "startup cover does not use the omabang splash"
 has "$omarchy/default/hypr/looknfeel.lua" 'startup_hold_layer *=' "startup cover does not hold the screen"
-[[ -s $root/usr/local/lib/omabang/branding/splash.png ]] || fail "startup cover picture missing"
+[[ -s $root/usr/local/lib/omarchy-bang/branding/splash.png ]] || fail "startup cover picture missing"
 
 units=$omarchy/install/user/first-run/enable-user-units.sh
 lacks "$units" '^[[:space:]]*owed\.service$' "first run still enables owed.service"
@@ -63,13 +63,16 @@ cmp -s "$src/branding/about.txt" "$skel/omarchy/branding/about.txt" &&
   cmp -s "$src/branding/about.txt" "$omarchy/icon.txt" || fail "About art not installed"
 
 # The installer puts these back, after it has erased the disk: check them here
-originals=$root/usr/local/lib/omabang/originals
+originals=$root/usr/local/lib/omarchy-bang/originals
 has "$originals/usr/bin/omarchy-launch-shell" 'OMARCHY_STARTUP_COVER_IMAGE="\$setup_picture"' "original startup cover not kept"
 for pair in usr/share/omarchy/logo.txt:screensaver usr/share/omarchy/icon.txt:about \
   etc/skel/.config/omarchy/branding/screensaver.txt:screensaver etc/skel/.config/omarchy/branding/about.txt:about; do
   file=$originals/${pair%:*}
   [[ -s $file ]] && ! cmp -s "$src/branding/${pair#*:}.txt" "$file" || fail "original ${pair%:*} not kept"
 done
+
+# trim stays on the installed system, which is plain Omarchy
+! grep -qi omabang "$root/usr/local/lib/omarchy-bang/trim" 2>/dev/null || fail "installed trim script names the ISO"
 
 ((failed)) || echo "verify-trim: all edits present"
 exit "$failed"

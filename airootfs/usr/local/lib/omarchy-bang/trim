@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build-time only: run by omabang-00-trim.hook, before the live user is created.
+# Build-time only: run by a pacman hook, before the live user is created.
 set -e
 
 # Web app and unshipped-app launchers
@@ -16,7 +16,7 @@ grep -q '^omarchy_preinstalled_bindings' /etc/skel/.config/hypr/hyprland.lua ||
   sed -i '/require("default.hypr.omarchy")/i omarchy_preinstalled_bindings = false' /etc/skel/.config/hypr/hyprland.lua
 
 # No idle lock on a live system (the installer marks an installed one)
-[[ -e /etc/omabang-installed ]] || sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
+[[ -e /etc/omarchy-bang-installed ]] || sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 0/' /etc/skel/.config/omarchy/shell.json
 
 # Window gaps: 3 inner and outer
 looknfeel=/etc/skel/.config/hypr/looknfeel.lua
@@ -46,7 +46,7 @@ sed -i -e '/^[[:space:]]*owed\.service$/d' \
 
 # Four Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
 rm -rf /usr/share/omarchy/themes/*
-cp -r --no-preserve=mode,ownership /usr/local/lib/omabang/themes/. /usr/share/omarchy/themes/
+cp -r --no-preserve=mode,ownership /usr/local/lib/omarchy-bang/themes/. /usr/share/omarchy/themes/
 for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$region"; done
 
 # No 37signals entries: drop the HEY and Basecamp menu items and the HEY email handler
@@ -59,10 +59,10 @@ sed -i -E '/^[[:space:]]*"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"/
 # Nor their shortcuts
 sed -i -E '/"(Share|Herdr keybindings)"/d' /usr/share/omarchy/default/hypr/bindings/utilities.lua
 
-# Omabang branding is for the live session only: an installed system is Omarchy
-if [[ ! -e /etc/omabang-installed ]]; then
+# Extra branding is for the live session only: an installed system is Omarchy
+if [[ ! -e /etc/omarchy-bang-installed ]]; then
   # Keep Omarchy's files for the installer to put back
-  originals=/usr/local/lib/omabang/originals
+  originals=/usr/local/lib/omarchy-bang/originals
   for file in /usr/bin/omarchy-launch-shell /usr/share/omarchy/{logo,icon}.txt \
     /etc/skel/.config/omarchy/branding/{screensaver,about}.txt; do
     [[ -e $originals$file ]] && continue
@@ -70,11 +70,11 @@ if [[ ! -e /etc/omabang-installed ]]; then
     cp -p "$file" "$originals$file"
   done
 
-  # Omarchy's startup cover shows the omabang boot splash instead of its logo
-  sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omabang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
+  # Omarchy's startup cover shows the ISO boot splash instead of its logo
+  sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omarchy-bang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
 
-  # Omabang art for the screensaver and About, also used when either is reset
-  art=/usr/local/lib/omabang/branding
+  # ISO art for the screensaver and About, also used when either is reset
+  art=/usr/local/lib/omarchy-bang/branding
   cp "$art/screensaver.txt" /etc/skel/.config/omarchy/branding/screensaver.txt
   cp "$art/about.txt" /etc/skel/.config/omarchy/branding/about.txt
   cp "$art/screensaver.txt" /usr/share/omarchy/logo.txt

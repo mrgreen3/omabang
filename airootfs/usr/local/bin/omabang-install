@@ -6,9 +6,9 @@ set -Eeuo pipefail
 export OMARCHY_PATH=/usr/share/omarchy
 T=/mnt/omabang
 SOURCE=/run/archiso/airootfs
-POOL=/usr/local/lib/omabang/pool
+POOL=/usr/local/lib/omarchy-bang/pool
 MAPPER=omarchy_root
-LOG=/var/log/omabang-install.log
+LOG=/var/log/omarchy-bang-install.log
 MIN_BYTES=$((20 * 1024 * 1024 * 1024))
 
 spin_pid="" spin_text="" spin_flag=""
@@ -173,8 +173,8 @@ printf '%s' "$password" | cryptsetup luksFormat --batch-mode --type luks2 --pbkd
 printf '%s' "$password" | cryptsetup open --allow-discards --key-file - "$luks" "$MAPPER"
 
 step "Creating filesystems"
-mkfs.fat -F32 -n OMABANG_ESP "$esp" >>"$LOG"
-mkfs.btrfs -f -L omabang "/dev/mapper/$MAPPER" >>"$LOG"
+mkfs.fat -F32 -n ESP "$esp" >>"$LOG"
+mkfs.btrfs -f -L omarchy "/dev/mapper/$MAPPER" >>"$LOG"
 mkdir -p "$T"
 mount "/dev/mapper/$MAPPER" "$T"
 for sub in @ @home @log @pkg; do btrfs subvolume create "$T/$sub" >>"$LOG"; done
@@ -206,11 +206,11 @@ in_target userdel live >>"$LOG" 2>&1 || true
 ! grep -q '^live:' "$T/etc/passwd" || die "Could not remove the live user."
 in_target pacman -Rdd --noconfirm mkinitcpio-archiso >>"$LOG" 2>&1
 
-# Idle lock back on, and keep omabang's trims when Omarchy is upgraded
-touch "$T/etc/omabang-installed"
+# Idle lock back on, and keep the trims when Omarchy is upgraded
+touch "$T/etc/omarchy-bang-installed"
 sed -i 's/"lock":[[:space:]]*[0-9]*/"lock": 300/' "$T/etc/skel/.config/omarchy/shell.json"
 mkdir -p "$T/etc/pacman.d/hooks"
-cat >"$T/etc/pacman.d/hooks/omabang-trim.hook" <<'EOF'
+cat >"$T/etc/pacman.d/hooks/omarchy-bang-trim.hook" <<'EOF'
 [Trigger]
 Operation = Upgrade
 Type = Package
@@ -218,17 +218,17 @@ Target = omarchy
 Target = omarchy-settings
 
 [Action]
-Description = Reapplying omabang's trims...
+Description = Reapplying trims...
 When = PostTransaction
-Exec = /usr/local/lib/omabang/trim
+Exec = /usr/local/lib/omarchy-bang/trim
 EOF
 
 # Installed, this is Omarchy: its own art and startup cover, and no image name.
 # Before useradd copies the skel and the boot image takes in os-release
 while read -r file; do
-  cp -p "$T/usr/local/lib/omabang/originals/$file" "$T/$file"
-done < <(cd "$T/usr/local/lib/omabang/originals" && find . -type f)
-rm -rf "$T"/usr/local/lib/omabang/{originals,branding}
+  cp -p "$T/usr/local/lib/omarchy-bang/originals/$file" "$T/$file"
+done < <(cd "$T/usr/local/lib/omarchy-bang/originals" && find . -type f)
+rm -rf "$T"/usr/local/lib/omarchy-bang/{originals,branding}
 sed -i '/^IMAGE_\(ID\|VERSION\)=/d' "$T/etc/os-release"
 
 step "Configuring the system"
@@ -281,7 +281,7 @@ else
   cp "$T/usr/share/limine/limine-bios.sys" "$T/boot/limine/"
   in_target limine bios-install "$disk" >>"$LOG" 2>&1
   mkdir -p "$T/usr/local/bin"
-  cat >"$T/usr/local/bin/omabang-limine-bios" <<'EOF'
+  cat >"$T/usr/local/bin/omarchy-bang-limine-bios" <<'EOF'
 #!/bin/sh
 # Reinstall Limine's BIOS boot code on whichever disk holds /boot now
 set -e
@@ -289,7 +289,7 @@ disk=$(lsblk -no PKNAME "$(findmnt -nvo SOURCE /boot)")
 limine bios-install "/dev/$disk"
 cp /usr/share/limine/limine-bios.sys /boot/limine/
 EOF
-  chmod 755 "$T/usr/local/bin/omabang-limine-bios"
+  chmod 755 "$T/usr/local/bin/omarchy-bang-limine-bios"
   cat >"$T/etc/pacman.d/hooks/99-omarchy-limine.hook" <<'EOF'
 [Trigger]
 Operation = Upgrade
@@ -299,7 +299,7 @@ Target = limine
 [Action]
 Description = Deploying Limine after upgrade...
 When = PostTransaction
-Exec = /usr/local/bin/omabang-limine-bios
+Exec = /usr/local/bin/omarchy-bang-limine-bios
 EOF
 fi
 in_target limine-mkinitcpio >>"$LOG" 2>&1
