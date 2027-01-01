@@ -30,6 +30,20 @@ The live user is `live`, password `live`.
 
 Status: alpha. Live session and installer work in UEFI and BIOS VMs. The live
 session has booted on one real machine, a Chromebook; reports are welcome.
+Open work is tracked in the
+[issues](https://github.com/mrgreen3/omabang/issues).
+
+## Known limits
+
+- `omarchy update` fails in a live session: updates are lost at reboot, and a new
+  kernel cannot be used. It works on an installed system
+- Real hardware testing is left to users. The live session has booted on one
+  Chromebook (29 December 2026); the fixes from that test have not been
+  rechecked on it
+
+## Not planned
+
+Office suites, chat apps and a large default app set.
 
 ## Credits
 
