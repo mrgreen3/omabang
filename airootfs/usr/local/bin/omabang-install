@@ -194,8 +194,8 @@ tar -C "$SOURCE" --exclude=./home/live --exclude=./boot --xattrs --xattrs-includ
 
 step "Removing the live settings"
 rm -rf "$T/etc/systemd/system/getty@tty1.service.d"
-rm -f "$T"/etc/systemd/system/{default.target,pacman-init.service,etc-pacman.d-gnupg.mount} \
-  "$T/etc/systemd/system/multi-user.target.wants/pacman-init.service" \
+rm -f "$T"/etc/systemd/system/{default.target,pacman-init.service,pacman-sync.service,etc-pacman.d-gnupg.mount} \
+  "$T"/etc/systemd/system/multi-user.target.wants/{pacman-init,pacman-sync}.service \
   "$T/etc/sudoers.d/10-live-nopasswd" \
   "$T/etc/polkit-1/rules.d/50-default.rules" \
   "$T/etc/systemd/journald.conf.d/volatile-storage.conf" \

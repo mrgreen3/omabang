@@ -1,4 +1,6 @@
 ## === OMARCHY (desktop, themes, shell) ===
+# First, so flock exists when omarchy-settings runs its install script
+util-linux
 omarchy
 omarchy-settings
 omarchy-keyring
@@ -121,7 +123,6 @@ grep
 gzip
 sed
 tar
-util-linux
 which
 file
 glibc

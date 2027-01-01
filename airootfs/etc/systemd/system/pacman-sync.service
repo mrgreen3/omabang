@@ -1,0 +1,13 @@
+[Unit]
+Description=Sync pacman databases for the live session
+After=pacman-init.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/pacman -Sy
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
