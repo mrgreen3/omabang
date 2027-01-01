@@ -21,6 +21,9 @@ up LUKS encryption and btrfs, with one password for the user, root and the disk.
 It needs a disk of at least 20 GiB. So far it has only been tested in virtual
 machines.
 
+A new install has no package lists, so the menu's package list is empty until
+you run `omarchy update`. Do that before installing anything.
+
 The live session is omabang. What you install is Omarchy, lean, with omabang's
 look: the four themes, small window gaps, no dock, and the same apps left out.
 The boot logo, screensaver and About screen are Omarchy's. Please still report
