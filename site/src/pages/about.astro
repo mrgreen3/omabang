@@ -22,10 +22,10 @@ import Base from '../layouts/Base.astro';
 
   <h2 id="download">download</h2>
   <p>
-    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-010127-x86_64.iso/download">omabang-4.6.3-010127-x86_64.iso</a> (1.8 GB, SourceForge). Check it
+    <a href="https://sourceforge.net/projects/archbang/files/Omabang/omabang-4.6.3-020127-x86_64.iso/download">omabang-4.6.3-020127-x86_64.iso</a> (1.9 GB, SourceForge). Check it
     before writing it:
   </p>
-  <pre><code>echo "3c1678fae324445e7668e0047e42b14f901ce8f881f0b00d8608069ade38af2d  omabang-4.6.3-010127-x86_64.iso" | sha256sum -c</code></pre>
+  <pre><code>echo "6043f2eae254188f20a8025601aa78a5c7dde92ddc3afa6c2af1ac442e8461f3  omabang-4.6.3-020127-x86_64.iso" | sha256sum -c</code></pre>
 
   <h2>writing a USB stick</h2>
   <p>
@@ -34,7 +34,7 @@ import Base from '../layouts/Base.astro';
     <strong>This erases the stick</strong>, and the wrong device name erases
     another disk.
   </p>
-  <pre><code>sudo dd if=omabang-4.6.3-010127-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+  <pre><code>sudo dd if=omabang-4.6.3-020127-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
   <p>Turn Secure Boot off, then boot from the stick.</p>
 
   <h2>what is here</h2>
@@ -42,8 +42,11 @@ import Base from '../layouts/Base.astro';
     <li>Hyprland and the Omarchy shell and desktop keybindings</li>
     <li>Foot, Chromium, Files (Folio), Text Editor (Plain)</li>
     <li>Write, Calculator, Document Viewer, Media Viewer, cliamp, Screenshot, Disks, fastfetch</li>
+    <li>Xournal++, Drawing, LocalSend, KeePassXC, Aether</li>
+    <li>Monologue (webcam), Omareel (screen recording), Omacut, Task Manager, Omarchy Control</li>
+    <li>testdisk, ddrescue, smartmontools, exfatprogs and 7zip</li>
     <li>Neovim with Omarchy's LazyVim setup</li>
-    <li>four themes: Everforest (default), Catppuccin, Gruvbox and Nord</li>
+    <li>five themes: Orbital (default), Catppuccin, Everforest, Gruvbox and Nord</li>
     <li>pipewire, NetworkManager, bluez, udisks2</li>
     <li>Limine boot, set up for BIOS and UEFI</li>
   </ul>
@@ -64,7 +67,8 @@ import Base from '../layouts/Base.astro';
 
   <h2>installing</h2>
   <p>
-    Run <code>omabang-install</code> from the live session. It{' '}
+    Choose <strong>Install omabang</strong> in the main menu, or run{' '}
+    <code>omabang-install</code> from the live session. It{' '}
     <strong>erases a whole disk</strong> and sets up LUKS encryption and btrfs,
     with one password for the user, root and the disk. It needs at least 20 GiB
     and has only been tested in virtual machines, so back up anything you care
@@ -72,7 +76,7 @@ import Base from '../layouts/Base.astro';
   </p>
   <p>
     The live session is omabang. What you install is Omarchy, lean, with
-    omabang&apos;s look: the four themes, small window gaps, no dock, and the same
+    omabang&apos;s look: the five themes, small window gaps, no dock, and the same
     apps left out. The boot logo, screensaver and About screen are
     Omarchy&apos;s. Please still report problems to{' '}
     <a href="https://github.com/mrgreen3/omabang/issues">omabang&apos;s GitHub issues</a>.
@@ -119,7 +123,7 @@ sudo ./build -v .</code></pre>
 
   <h2>credits</h2>
   <p>
-    The themes and their wallpapers are from{' '}
+    The wallpapers, and the colours of every theme but Orbital, are from{' '}
     <a href="https://bjarneo.github.io/pristine/">Pristine</a> by Bjarne Øverli
     (<a href="https://github.com/bjarneo">bjarneo</a>).
   </p>

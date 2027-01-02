@@ -17,13 +17,15 @@ keybindings — and cuts the package list back to:
 - `foot`, `chromium`, `folio`, `plain`
 - a few small apps: `omawrite`, `omacalc`, `papers`, `omaview`, `cliamp`,
   `omasnap`, `gnome-disk-utility`, `fastfetch`
+- some extras: Xournal++, Drawing, LocalSend, KeePassXC, Aether, Monologue,
+  Omareel, and a few rescue tools
 - pipewire, NetworkManager, bluez, udisks2
 - limine, set up for BIOS and UEFI
 
-Omarchy's own themes are swapped for four from
+Omarchy's own themes are swapped for five. Orbital is the default, with colours
+taken from its wallpaper. Catppuccin, Everforest, Gruvbox and Nord are from
 [Pristine](https://bjarneo.github.io/pristine/) by
-[bjarneo](https://github.com/bjarneo): Everforest (the default), Catppuccin,
-Gruvbox and Nord. The result is a live environment that looks and behaves much like Omarchy,
+[bjarneo](https://github.com/bjarneo), as are all five wallpapers. The result is a live environment that looks and behaves much like Omarchy,
 and `omabang-install` can put it on a disk, erasing the whole disk and
 setting up LUKS and btrfs. It is still alpha.
 
