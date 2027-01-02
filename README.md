@@ -6,6 +6,8 @@ Website: https://mrgreen.blog/omabang/
 
 Download, checksum and USB instructions: https://mrgreen.blog/omabang/about/#download
 
+What changed in each ISO: [CHANGELOG.md](CHANGELOG.md)
+
 Hyprland and the Omarchy shell and themes, with foot, Chromium, Folio, Plain and
 a few small apps.
 No office suite or chat apps. Neovim, with Omarchy's LazyVim setup, is the only
