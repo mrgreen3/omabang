@@ -27,7 +27,7 @@ A new install has no package lists, so the menu's package list is empty until
 you run `omarchy update`. Do that before installing anything.
 
 The live session is omabang. What you install is Omarchy, lean, with omabang's
-look: the four themes, small window gaps, no dock, and the same apps left out.
+look: the five themes, small window gaps, no dock, and the same apps left out.
 The boot logo, screensaver and About screen are Omarchy's. Please still report
 problems to omabang's issues.
 
@@ -61,7 +61,7 @@ Build script and profile from ArchBang / archiso (GPL-3.0-or-later, see LICENSE)
 Omarchy is MIT licensed, by David Heinemeier Hansson and contributors:
 https://github.com/omacom/omarchy
 
-The four themes (Everforest, the default, Catppuccin, Gruvbox and Nord) and their
-wallpapers are from
+The five themes are Orbital (the default), Catppuccin, Everforest, Gruvbox and
+Nord. Their wallpapers, and the colours of the last four, are from
 [Pristine](https://bjarneo.github.io/pristine/) by Bjarne Øverli
 ([bjarneo](https://github.com/bjarneo)).

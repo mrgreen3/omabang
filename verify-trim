@@ -45,14 +45,14 @@ lacks "$units" '^[[:space:]]*owed\.service$' "first run still enables owed.servi
 lacks "$units" '^omarchy-hook-install .*/usr/share/owe/' "first run still installs the owe hook"
 
 themes=$(find "$omarchy/themes" -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | paste -sd' ')
-[[ $themes == "catppuccin everforest gruvbox nord" ]] || fail "unexpected themes: $themes"
+[[ $themes == "catppuccin everforest gruvbox nord orbital" ]] || fail "unexpected themes: $themes"
 for region in "$omarchy"/default/regions/*/theme; do
-  has "$region" '^everforest$' "default theme not set in $region"
+  has "$region" '^orbital$' "default theme not set in $region"
 done
 
 lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"(install|remove)\.cli\.(hey|basecamp)"' "HEY or Basecamp menu entries present"
-lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"[[:space:]]*:' "Share or Herdr menu entries present"
-lacks "$omarchy/default/hypr/bindings/utilities.lua" '"(Share|Herdr keybindings)"' "Share or Herdr shortcuts present"
+lacks "$omarchy/default/omarchy/omarchy-menu.jsonc" '"learn\.herdr-keybindings"[[:space:]]*:' "Herdr menu entry present"
+lacks "$omarchy/default/hypr/bindings/utilities.lua" '"Herdr keybindings"' "Herdr shortcut present"
 for file in "$root/usr/share/applications/mimeapps.list" "$omarchy/default/applications/mimeapps.list"; do
   lacks "$file" '^x-scheme-handler/mailto=HEY' "HEY email handler present"
 done
@@ -64,6 +64,10 @@ cmp -s "$src/branding/about.txt" "$skel/omarchy/branding/about.txt" &&
 
 # The installer puts these back, after it has erased the disk: check them here
 originals=$root/usr/local/lib/omarchy-bang/originals
+has "$skel/omarchy/extensions/omarchy-menu.jsonc" '"omabang-install"' "installer not in the main menu"
+[[ -f $originals/etc/skel/.config/omarchy/extensions/omarchy-menu.jsonc ]] &&
+  ! grep -q omabang-install "$originals/etc/skel/.config/omarchy/extensions/omarchy-menu.jsonc" ||
+  fail "original user menu not kept"
 has "$originals/usr/bin/omarchy-launch-shell" 'OMARCHY_STARTUP_COVER_IMAGE="\$setup_picture"' "original startup cover not kept"
 for pair in usr/share/omarchy/logo.txt:screensaver usr/share/omarchy/icon.txt:about \
   etc/skel/.config/omarchy/branding/screensaver.txt:screensaver etc/skel/.config/omarchy/branding/about.txt:about; do

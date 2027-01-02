@@ -46,6 +46,15 @@ omaview
 omacalc
 omawrite
 papers
+xournalpp
+localsend
+monologue
+omareel
+omarchy-task-manager
+omarchy-control
+keepassxc
+aether
+drawing
 gnome-disk-utility
 fastfetch
 
@@ -88,6 +97,7 @@ socat
 jq
 curl
 unzip
+7zip
 man-db
 nano
 inetutils
@@ -101,6 +111,10 @@ omarchy-power-profiles-daemon
 python-gobject
 dosfstools
 ntfs-3g
+exfatprogs
+testdisk
+ddrescue
+smartmontools
 
 ## === BOOT & FIRMWARE (live ISO) ===
 limine

@@ -252,7 +252,7 @@ chmod 440 "$T/etc/sudoers.d/10-wheel"
 in_target runuser -l "$username" -c '
   . /usr/share/omarchy/default/bash/env-bootstrap
   mkdir -p ~/.config/omarchy/themes
-  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set everforest
+  OMARCHY_THEME_HEADLESS=1 omarchy-theme-set orbital
   bash /usr/share/omarchy/install/user/default-keyring.sh
   omarchy-done mark finalize-user' >>"$LOG" 2>&1
 

@@ -7,7 +7,7 @@ if [[ -z $WAYLAND_DISPLAY && $XDG_VTNR -eq 1 ]]; then
     # What the Omarchy installer does for a new user
     if [[ ! -s ~/.local/state/omarchy/current/theme.name ]]; then
         mkdir -p ~/.config/omarchy/themes
-        OMARCHY_THEME_HEADLESS=1 omarchy-theme-set everforest
+        OMARCHY_THEME_HEADLESS=1 omarchy-theme-set orbital
         bash /usr/share/omarchy/install/user/default-keyring.sh
         # Skip the installer's per-user finalising: it restores the web apps,
         # makes Google Chrome the browser and sets up dev tooling

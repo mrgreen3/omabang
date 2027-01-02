@@ -44,31 +44,38 @@ sed -i -e '/^[[:space:]]*owed\.service$/d' \
   -e '/^failed=0$/i [[ ! -x /usr/bin/owe ]] || units+=(owed.service)' \
   -e 's|^omarchy-hook-install theme-set /usr/share/owe/10-owe-sync$|[[ ! -x /usr/bin/owe ]] \|\| &|' "$units"
 
-# Four Pristine themes (github.com/bjarneo) in place of Omarchy's, Everforest first
+# Five Pristine themes (github.com/bjarneo) in place of Omarchy's, Orbital first
 rm -rf /usr/share/omarchy/themes/*
 cp -r --no-preserve=mode,ownership /usr/local/lib/omarchy-bang/themes/. /usr/share/omarchy/themes/
-for region in /usr/share/omarchy/default/regions/*/theme; do echo everforest >"$region"; done
+for region in /usr/share/omarchy/default/regions/*/theme; do echo orbital >"$region"; done
 
 # No 37signals entries: drop the HEY and Basecamp menu items and the HEY email handler
 sed -i -E '/^[[:space:]]*"(install|remove)\.cli\.(hey|basecamp)"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
 sed -i '/^x-scheme-handler\/mailto=HEY\.desktop$/d' /usr/share/applications/mimeapps.list /usr/share/omarchy/default/applications/mimeapps.list
 
-# No menu entries for apps that are not shipped: Share needs LocalSend
-sed -i -E '/^[[:space:]]*"(trigger\.share(\.[a-z]+)?|learn\.herdr-keybindings)"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
+# No menu entries for apps that are not shipped
+sed -i -E '/^[[:space:]]*"learn\.herdr-keybindings"/d' /usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
 
 # Nor their shortcuts
-sed -i -E '/"(Share|Herdr keybindings)"/d' /usr/share/omarchy/default/hypr/bindings/utilities.lua
+sed -i -E '/"Herdr keybindings"/d' /usr/share/omarchy/default/hypr/bindings/utilities.lua
 
 # Extra branding is for the live session only: an installed system is Omarchy
 if [[ ! -e /etc/omarchy-bang-installed ]]; then
   # Keep Omarchy's files for the installer to put back
   originals=/usr/local/lib/omarchy-bang/originals
   for file in /usr/bin/omarchy-launch-shell /usr/share/omarchy/{logo,icon}.txt \
-    /etc/skel/.config/omarchy/branding/{screensaver,about}.txt; do
+    /etc/skel/.config/omarchy/branding/{screensaver,about}.txt \
+    /etc/skel/.config/omarchy/extensions/omarchy-menu.jsonc; do
     [[ -e $originals$file ]] && continue
     mkdir -p "$originals${file%/*}"
     cp -p "$file" "$originals$file"
   done
+
+  # The installer in the main menu; the apps grid alone is easy to miss
+  menu=/etc/skel/.config/omarchy/extensions/omarchy-menu.jsonc
+  entry=/usr/local/lib/omarchy-bang/branding/menu-entry.jsonc
+  grep -qFf "$entry" "$menu" || sed -i "0,/^{/{/^{/r $entry
+}" "$menu"
 
   # Omarchy's startup cover shows the ISO boot splash instead of its logo
   sed -i 's|OMARCHY_STARTUP_COVER_IMAGE="$setup_picture"|OMARCHY_STARTUP_COVER_IMAGE="${setup_picture:-/usr/local/lib/omarchy-bang/branding/splash.png}"|' /usr/bin/omarchy-launch-shell
